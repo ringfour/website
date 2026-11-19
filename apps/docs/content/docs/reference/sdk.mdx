@@ -1,0 +1,19 @@
+---
+title: SDK reference
+description: Verified entry points and links to the source-of-truth API references.
+---
+
+# SDK reference
+
+The synchronous client is imported from `ringfour`; the asynchronous client is imported from `ringfour.aio`.
+
+```python
+from ringfour import Robot
+
+with Robot("ws://127.0.0.1:10101") as robot:
+    print(robot.name, robot.profile.model, robot.capabilities)
+```
+
+The snippet matches the SDK API reference. Properties expose local metadata; remote reads and actions are explicit methods. The Agent owns ROS integration and deployment admission.
+
+The complete source references are maintained in the [SDK API reference](https://github.com/ringfour/ringfour-sdk/blob/main/docs/api-reference.md) and generated [types reference](https://github.com/ringfour/ringfour-sdk/blob/main/docs/types-reference.md). Confirm repository URLs before publication if the organization uses different repository names.

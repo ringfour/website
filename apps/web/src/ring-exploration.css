@@ -1,0 +1,481 @@
+/* Four philosophical roles, independent of the two Ringfour products. */
+.home-hero:has(.ring-exploration) { padding: 64px 0 0; background: #080808; color: var(--rf-bone); }
+.home-hero:has(.ring-exploration)::before { display: none; }
+.ring-exploration { min-width: 0; }
+.ring-study-selector { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 80; display: flex; align-items: center; gap: 4px; padding: 6px; border: 1px solid #555; background: #111; color: #eee; box-shadow: 0 4px 16px #0003; font-size: 12px; max-width: calc(100% - 24px); }
+.ring-study-selector > span:first-child { padding-inline: 8px; color: #aaa; }
+.ring-study-selector button { min-width: 36px; min-height: 36px; padding: 6px 10px; background: transparent; border: 1px solid transparent; border-radius: 0; color: inherit; font: 12px var(--rf-font-mono); }
+.ring-study-selector button[aria-pressed="true"] { background: var(--rf-orange); color: #111; }
+.ring-study-selector button:hover { border-color: #888; }
+.ring-study-name { min-width: 0; white-space: nowrap; padding: 0 10px; color: #aaa; }
+.ring-hero { --ring-surface: #080808; --ring-ink: #eee; min-height: calc(100svh - 64px); padding: clamp(40px, 5vw, 80px) clamp(24px, 5vw, 80px); display: flex; flex-direction: column; justify-content: center; gap: 40px; background: var(--ring-surface); color: var(--ring-ink); }
+.home-hero .ring-hero h1 { font: 500 clamp(64px, 6.5vw, 112px)/.98 var(--rf-font-heading); letter-spacing: -.065em; text-transform: none; width: auto; margin: 0; color: inherit; }
+.ring-hero h1 > span { color: var(--rf-orange); }
+.home-hero .ring-hero h2 { font: 500 32px/1.12 var(--rf-font-heading); letter-spacing: -.035em; margin: 0 0 20px; color: inherit; }
+.ring-hero p { font-size: 17px; line-height: 1.6; color: #b8b8b8; margin: 0; }
+.ring-intro > p { max-width: 36ch; margin-top: 32px; }
+.ring-product-links { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 28px; font-size: 14px; }
+.ring-product-links a { padding-bottom: 6px; border-bottom: 1px solid var(--rf-sdk); text-decoration: none; }
+.ring-product-links a:last-child { border-color: var(--rf-studio); }
+.ring-product-links a:hover { color: var(--rf-orange); }
+.ring-hero-split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: center; }
+.ring-figure { margin: 0; min-width: 0; }
+.ring-assembly { display: block; width: 100%; height: auto; max-height: 62svh; overflow: visible; }
+.concept-ring ellipse { stroke: var(--ring-ink); }
+.concept-ring:nth-of-type(even) ellipse { stroke: #aaa; }
+.assembly-connection .concept-2 ellipse { stroke: var(--rf-orange); }
+.ring-figure figcaption, .woven-figure figcaption { font: 12px/1.5 var(--rf-font-mono); color: #aaa; margin-top: 12px; }
+.ring-sequence { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; padding: 24px 0 0; margin: 0; list-style: none; border-top: 1px solid #444; }
+.ring-sequence li { min-width: 0; }
+.ring-sequence li > span { font: 500 16px var(--rf-font-heading); }
+.ring-sequence p { margin-top: 10px; font-size: 13px; }
+/* 02: an offset application ring is the physical connection. */
+.ring-connection { gap: 24px; }
+.ring-connection-title { display: flex; align-items: end; justify-content: space-between; gap: 32px; }
+.ring-connection-title .ring-deck { font-size: 22px; letter-spacing: -.02em; padding-bottom: 8px; }
+.connection-body { display: grid; grid-template-columns: 1.35fr .85fr; gap: 64px; align-items: center; }
+.connection-body .ring-assembly { max-height: 52svh; }
+.connection-explanation { max-width: 48ch; }
+.connection-explanation dl { margin: 32px 0 0; }
+.connection-explanation dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; border-top: 1px solid #333; padding: 12px 0; font-size: 13px; }
+.connection-explanation dt { color: #ddd; }
+.connection-explanation dd { margin: 0; color: #aaa; }
+/* 03: light documentation sheet, labels attached to real ring contours. */
+.ring-technical { --ring-surface: var(--rf-bone); --ring-ink: var(--rf-graphite); }
+.technical-heading { display: flex; justify-content: space-between; align-items: end; gap: 32px; }
+.technical-heading > p { color: #555; font-size: 18px; }
+.technical-sheet { display: grid; grid-template-columns: 1.4fr .8fr; gap: 64px; border-top: 1px solid #aaa; align-items: center; }
+.ring-technical .concept-ring:nth-of-type(even) ellipse { stroke: #687076; }
+.ring-technical .ring-figure figcaption { color: #666; }
+.ring-leaders { stroke: #70787c; stroke-width: 1; fill: none; }
+.ring-leaders circle { fill: #0b1114; stroke: none; }
+.ring-leaders text { fill: #0b1114; stroke: none; font: 17px var(--rf-font-mono); }
+.technical-notes > div { padding: 16px 0; border-bottom: 1px solid #ccc; }
+.home-hero .technical-notes h2 { font-size: 20px; margin-bottom: 8px; }
+.technical-notes p { font-size: 14px; color: #555; }
+/* 04: contrasting mechanical sections, with an open center and visible weaving. */
+.ring-woven { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.woven-figure { margin: 0 0 0 auto; width: min(72%, 1050px); }
+.woven-figure .ring-assembly { max-height: 48svh; }
+.woven-figure figcaption { text-align: right; }
+.woven-statement { display: grid; grid-template-columns: 1.2fr 1fr; align-items: end; gap: 64px; margin-top: -48px; }
+.woven-statement > div { max-width: 42ch; }
+.woven-legend { display: flex; flex-wrap: wrap; gap: 32px; border-top: 1px solid #444; padding-top: 20px; margin-top: 24px; font-size: 13px; color: #aaa; }
+/* 05: all relationships remain present as a single ring receives attention. */
+.living-ring-heading { display: flex; justify-content: space-between; align-items: end; gap: 32px; }
+.living-ring-body { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+.ring-living .concept-ring ellipse { stroke: #747474; }
+.ring-living .concept-active ellipse { stroke: var(--rf-orange); }
+.concept-ring[role="button"] { cursor: pointer; }
+.concept-ring .ring-hit-area { stroke: transparent !important; pointer-events: stroke; }
+.concept-ring:focus-visible { outline: none; }
+.concept-ring:focus-visible > g > ellipse { stroke: var(--rf-bone); stroke-dasharray: 6 5; }
+.concept-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.concept-controls button { border: 1px solid #555; background: none; color: #ccc; min-height: 48px; padding: 10px 12px; text-align: left; font-size: 14px; border-radius: 0; }
+.concept-controls button[aria-pressed="true"] { border-color: var(--rf-orange); color: #ffb15a; background: #e47a0012; }
+.concept-explanation { min-height: 220px; padding-top: 32px; }
+.concept-context { display: block; font: 11px/1.6 var(--rf-font-mono); color: #aaa; margin-bottom: 20px; }
+.home-hero .concept-explanation h2 { font-size: 36px; }
+.concept-explanation p { max-width: 43ch; }
+@media (max-width: 900px) {
+  .ring-hero { gap: 32px; }
+  .ring-hero-split { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .home-hero .ring-hero h1 { font-size: clamp(56px, 7vw, 80px); }
+  .connection-body, .technical-sheet, .living-ring-body { gap: 32px; grid-template-columns: 1fr 1fr; }
+  .connection-explanation dl > div { grid-template-columns: 1fr; gap: 4px; }
+  .woven-statement { gap: 32px; margin-top: 0; }
+}
+@media (max-width: 640px) {
+  .ring-hero { padding: 40px 24px 80px; min-height: calc(100svh - 64px); }
+  .home-hero .ring-hero h1 { font-size: clamp(48px, 11vw, 68px); }
+  .ring-hero-split, .connection-body, .technical-sheet, .living-ring-body, .woven-statement { grid-template-columns: 1fr; gap: 28px; }
+  .ring-assembly { max-height: none; }
+  .ring-intro > p { margin-top: 24px; }
+  .ring-sequence { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .ring-connection-title, .technical-heading, .living-ring-heading { display: block; }
+  .ring-connection-title .ring-deck, .technical-heading > p, .living-ring-heading > p { margin-top: 24px; font-size: 17px; }
+  .connection-body .ring-assembly { max-height: none; }
+  .connection-explanation dl > div { grid-template-columns: 96px minmax(0, 1fr); }
+  .technical-sheet { padding-top: 16px; }
+  .ring-leaders text { font-size: 28px; }
+  .woven-figure { width: 100%; }
+  .woven-figure .ring-assembly { max-height: none; }
+  .woven-statement { margin-top: 16px; }
+  .woven-legend { gap: 12px 24px; }
+  .ring-study-selector { bottom: 12px; }
+  .ring-study-name, .ring-study-selector > span:first-child { display: none; }
+  .ring-study-selector { gap: 2px; padding: 4px; }
+  .ring-study-selector button { padding-inline: 8px; min-width: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring-exploration *, .ring-exploration *::before, .ring-exploration *::after { animation: none !important; transition: none !important; }
+}
+
+/* Reference study: a linked sequence of forms that responds to the pointer. */
+.responsive-system-hero {
+  --motion-x: 0;
+  --motion-y: 0;
+  min-height: calc(100svh - 64px);
+  padding: clamp(48px, 6vw, 96px) clamp(24px, 6vw, 104px) 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 56px;
+  background: var(--rf-graphite);
+  color: var(--rf-bone);
+}
+.responsive-system-intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center; }
+.home-hero .responsive-system-hero h1 { font: 700 clamp(56px, 6.2vw, 104px)/.98 var(--rf-font-heading); letter-spacing: -.055em; margin: 0; text-transform: none; color: inherit; width: auto; }
+.responsive-system-intro p { font: 400 clamp(18px, 1.8vw, 25px)/1.35 var(--rf-font-heading); color: #b5b5b5; margin: 0; max-width: 40ch; }
+.responsive-system-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.responsive-system-links a { display: inline-flex; align-items: center; gap: 9px; padding: 12px 18px; border: 1px solid #777; border-radius: 24px; font-size: 14px; text-decoration: none; }
+.responsive-system-links a:first-child { background: var(--rf-bone); color: var(--rf-graphite); border-color: var(--rf-bone); }
+.responsive-system-links i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.responsive-system-links .sdk-dot { background: var(--rf-sdk); }
+.responsive-system-links .studio-dot { background: #8db5cd; }
+.responsive-system-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 5vw, 80px); position: relative; }
+.responsive-system-track::before { content: ""; position: absolute; left: 0; right: 0; top: min(7.6vw, 110px); height: 1px; background: #42494c; }
+.system-concept-node { display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--rf-bone); min-width: 0; }
+.concept-disc { display: block; width: min(100%, 220px); aspect-ratio: 1; background: var(--rf-graphite); border-radius: 50%; position: relative; transform: translate3d(calc(var(--motion-x) * 8px), calc(var(--motion-y) * 8px), 0); transition: transform 160ms ease-out; }
+.node-1 .concept-disc { transform: translate3d(calc(var(--motion-x) * -6px), calc(var(--motion-y) * 10px), 0); }
+.node-2 .concept-disc { transform: translate3d(calc(var(--motion-x) * 10px), calc(var(--motion-y) * -8px), 0); }
+.node-3 .concept-disc { transform: translate3d(calc(var(--motion-x) * -8px), calc(var(--motion-y) * -6px), 0); }
+.concept-disc svg { display: block; width: 100%; height: auto; overflow: visible; }
+.disc-outline { stroke: #74797b; stroke-width: 2; fill: var(--rf-graphite); }
+.node-1 .disc-outline { stroke: var(--rf-bone); }
+.disc-core { fill: none; stroke: #74797b; stroke-width: 2; stroke-dasharray: 5 4; }
+.node-2 .disc-outline { fill: var(--rf-sdk); stroke: var(--rf-sdk); }
+.node-3 .disc-outline { fill: var(--rf-studio); stroke: var(--rf-studio); }
+.disc-hole { fill: var(--rf-graphite); }
+.node-3 .concept-disc { color: #8db5cd; }
+.node-selected .disc-outline { stroke: var(--rf-orange); stroke-width: 3; }
+.concept-disc-label { margin-top: 20px; font: 11px/1.5 var(--rf-font-mono); text-transform: uppercase; letter-spacing: .13em; color: #999; }
+.node-2 .concept-disc-label { color: #b699f7; }
+.node-3 .concept-disc-label { color: #8db5cd; }
+.concept-disc-caption { font-size: 14px; color: #b8b8b8; line-height: 1.5; margin-top: 6px; }
+.responsive-system-explanation { min-height: 2.8em; margin-top: -24px; font-size: 14px; color: #c5c5c5; max-width: 64ch; align-self: center; text-align: center; }
+@media (max-width: 800px) {
+  .responsive-system-intro { gap: 32px; }
+  .responsive-system-track { gap: 24px; }
+  .concept-disc-label { font-size: 10px; letter-spacing: .04em; }
+  .concept-disc-caption { font-size: 12px; }
+}
+@media (max-width: 600px) {
+  .responsive-system-hero { padding: 40px 24px 80px; gap: 40px; }
+  .responsive-system-intro { grid-template-columns: 1fr; gap: 28px; }
+  .home-hero .responsive-system-hero h1 { font-size: clamp(48px, 11vw, 68px); }
+  .responsive-system-track { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+  .responsive-system-track::before { display: none; }
+  .concept-disc { width: min(100%, 180px); }
+  .concept-disc-label { font-size: 10px; }
+  .responsive-system-explanation { min-height: 4.5em; margin-top: 0; }
+  .ring-study-selector button { min-width: 30px; padding-inline: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .system-concept-node .concept-disc { transform: none !important; transition: none; }
+}
+
+.responsive-system-track { --disc-size: min(14.5vw, 220px); }
+.responsive-system-track::before { top: calc(var(--disc-size) / 2); }
+.responsive-system-track .concept-disc { width: var(--disc-size); max-width: 100%; }
+@media (max-width: 600px) {
+  .responsive-system-track { --disc-size: min(36vw, 180px); }
+}
+
+/* A quieter sequence, sitting low within the existing editorial rhythm. */
+.responsive-system-hero {
+  justify-content: flex-start;
+  padding-top: clamp(64px, 7vw, 112px);
+  padding-bottom: 48px;
+  gap: 64px;
+  background: #191919;
+}
+.responsive-system-intro { align-items: start; }
+.responsive-system-intro > div { padding-top: 8px; }
+.responsive-system-intro p { font: 400 clamp(18px, 1.5vw, 22px)/1.5 var(--rf-font-body); }
+.responsive-system-links { gap: 24px; }
+.responsive-system-links a,
+.responsive-system-links a:first-child {
+  padding: 4px 0 7px;
+  border: 0;
+  border-bottom: 1px solid var(--rf-sdk);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rf-bone);
+}
+.responsive-system-links a:last-child { border-bottom-color: var(--rf-studio); }
+.responsive-system-links i { display: none; }
+.responsive-system-track { --disc-size: min(12vw, 172px); margin-top: auto; }
+.responsive-system-track .concept-disc { background: #191919; }
+.responsive-system-track .disc-outline { fill: #191919; stroke-width: 1.25; }
+.responsive-system-track .disc-hole { fill: #191919; }
+.responsive-system-track .node-2 .disc-outline { fill: var(--rf-sdk); }
+.responsive-system-track .node-3 .disc-outline { fill: var(--rf-studio); }
+.responsive-system-track .node-selected .disc-outline { stroke: var(--rf-bone); stroke-width: 2; }
+.disc-core { stroke-width: 1.25; }
+.concept-disc-label { font-family: var(--rf-font-body); text-transform: none; letter-spacing: 0; font-size: 14px; color: #ccc; margin-top: 20px; }
+.concept-disc-caption { font-size: 13px; color: #999; max-width: 24ch; }
+@media (max-width: 600px) {
+  .responsive-system-hero { padding-top: 40px; padding-bottom: 64px; gap: 64px; }
+  .responsive-system-track { --disc-size: min(30vw, 140px); }
+  .concept-disc-label { font-size: 12px; }
+}
+
+/* The original editorial statement, with a vertical four-concept companion. */
+.original-rings-hero {
+  min-height: calc(100svh - 64px);
+  padding: clamp(48px, 6vw, 96px) clamp(24px, 6.25vw, 120px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(48px, 7vw, 112px);
+  background: #080808;
+  color: var(--rf-bone);
+}
+.home-hero .original-rings-hero h1 {
+  font: 700 clamp(64px, 7.2vw, 128px)/.9 var(--rf-font-heading);
+  letter-spacing: -.07em;
+  margin: 0 0 40px;
+  width: auto;
+  text-transform: none;
+}
+.original-rings-hero h1 > span { color: var(--rf-orange); }
+.original-rings-hero .original-rings-manifesto {
+  color: #eee;
+  font: 400 clamp(22px, 2vw, 30px)/1.3 var(--rf-font-heading);
+  letter-spacing: -.02em;
+  max-width: 30ch;
+  margin: 0;
+}
+.original-rings-support { color: #aaa; font-size: 16px; line-height: 1.65; max-width: 44ch; margin: 24px 0 0; }
+.vertical-ring-concepts { list-style: none; margin: 0; padding: 0; position: relative; }
+.vertical-ring-concepts::before { content: ""; position: absolute; top: 50px; bottom: 50px; left: 49px; width: 1px; background: #444; }
+.vertical-concept {
+  --concept-color: var(--rf-orange);
+  position: relative;
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 16px 0;
+}
+.vertical-concept-1 { --concept-color: var(--rf-bone); }
+.vertical-concept-2 { --concept-color: var(--rf-sdk); }
+.vertical-concept-3 { --concept-color: var(--rf-studio); }
+.vertical-concept > svg { display: block; width: 100%; height: auto; color: var(--concept-color); background: #080808; }
+.home-hero .vertical-concept h2 { font: 500 25px/1.15 var(--rf-font-heading); letter-spacing: -.03em; margin: 0 0 10px; }
+.vertical-concept p { color: #b8b8b8; font-size: 15px; line-height: 1.55; margin: 0; max-width: 36ch; }
+@media (max-width: 800px) {
+  .original-rings-hero { grid-template-columns: 1fr; gap: 48px; }
+  .home-hero .original-rings-hero h1 { font-size: clamp(64px, 11vw, 104px); }
+  .vertical-ring-concepts { max-width: 580px; }
+}
+@media (max-width: 480px) {
+  .original-rings-hero { padding-bottom: 80px; }
+  .home-hero .original-rings-hero h1 { font-size: clamp(52px, 11vw, 68px); }
+  .vertical-concept { grid-template-columns: 72px minmax(0, 1fr); gap: 20px; }
+  .vertical-ring-concepts::before { left: 35px; }
+  .ring-study-selector { max-width: calc(100% - 16px); flex-wrap: wrap; justify-content: center; }
+}
+
+.original-rings-support {
+  color: var(--rf-bone);
+  font-family: var(--rf-font-heading);
+  font-size: clamp(22px, 2.1vw, 32px);
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  max-width: 34ch;
+  margin-top: 40px;
+}
+.original-rings-support > span { display: block; }
+.original-rings-support > span + span { margin-top: 16px; }
+.original-rings-copy .ring-product-links { margin-top: 40px; }
+
+/* A four-stage progression within the fullscreen introduction. */
+.progression-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100svh - 64px);
+  padding: clamp(40px, 5vw, 80px) clamp(24px, 5vw, 80px) 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  color: var(--rf-bone);
+  background-color: #191919;
+}
+.progression-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 20%, #000, transparent 80%);
+}
+.progression-intro { text-align: center; max-width: 1040px; margin-inline: auto; }
+.home-hero .progression-hero h1 { font: 700 clamp(56px, 6.6vw, 112px)/.95 var(--rf-font-heading); letter-spacing: -.065em; text-transform: none; margin: 0; width: auto; }
+.progression-intro h1 > span { color: var(--rf-orange); }
+.progression-intro > p { color: #ddd; font: 400 clamp(20px, 1.8vw, 28px)/1.4 var(--rf-font-heading); letter-spacing: -.02em; max-width: 64ch; margin: 32px auto 0; }
+.progression-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; position: relative; margin: auto 0 0; padding: 0; list-style: none; }
+.progression-track::before { content: ""; position: absolute; top: 8px; height: 1px; left: 12%; right: 12%; background: #777; }
+.progression-step { --step-color: var(--rf-bone); --step-ink: var(--rf-graphite); min-width: 0; padding-top: 40px; position: relative; }
+.progression-step::before { content: ""; position: absolute; top: 0; left: calc(50% - 8px); width: 16px; height: 16px; border: 4px solid #191919; background: var(--step-color); border-radius: 50%; }
+.progression-step-1 { --step-color: var(--rf-orange); }
+.progression-step-2 { --step-color: var(--rf-sdk); }
+.progression-step-3 { --step-color: var(--rf-studio); --step-ink: #fff; }
+.progression-step article { height: 100%; display: flex; flex-direction: column; align-items: flex-start; min-height: 260px; padding: clamp(24px, 2.2vw, 36px); background: var(--step-color); color: var(--step-ink); }
+.progression-number { font: 12px var(--rf-font-mono); }
+.home-hero .progression-step h2 { font: 700 clamp(24px, 2.3vw, 36px)/1.12 var(--rf-font-heading); letter-spacing: -.04em; margin: 24px 0 16px; color: inherit; }
+.progression-step p { font-size: 15px; line-height: 1.55; margin: 0 0 24px; color: inherit; }
+.progression-step a { font-size: 13px; padding-bottom: 4px; border-bottom: 1px solid currentColor; text-decoration: none; margin-top: auto; }
+@media (max-width: 900px) {
+  .progression-track { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .progression-track::before { display: none; }
+  .progression-step { padding-top: 0; }
+  .progression-step::before { display: none; }
+}
+@media (max-width: 540px) {
+  .progression-hero { padding: 40px 24px 80px; gap: 48px; }
+  .home-hero .progression-hero h1 { font-size: clamp(48px, 11vw, 68px); }
+  .progression-track { grid-template-columns: 1fr; gap: 16px; }
+  .progression-track::before { display: block; left: 7px; right: auto; width: 1px; top: 32px; bottom: 32px; height: auto; }
+  .progression-step { padding-left: 32px; }
+  .progression-step::before { display: block; left: 0; top: 32px; }
+  .progression-step article { min-height: 0; padding: 24px; }
+  .home-hero .progression-step h2 { font-size: 30px; margin-top: 16px; }
+  .ring-study-selector { max-width: calc(100% - 16px); flex-wrap: wrap; justify-content: center; }
+}
+
+/* The timeline takes the former SDK/Studio strip; the hero stays expansive. */
+.progression-hero {
+  min-height: calc(100svh - 64px);
+  justify-content: center;
+  padding-bottom: 80px;
+}
+.progression-band {
+  padding: 40px clamp(24px, 5vw, 80px) 64px;
+  background: #191919;
+}
+@media (max-width: 540px) {
+  .progression-band { padding: 32px 24px 48px; }
+}
+
+/* Four continuous full-width fields, without timeline ornaments. */
+.progression-band { padding: 0; }
+.progression-band .progression-track { gap: 0; margin: 0; }
+.progression-band .progression-track::before,
+.progression-band .progression-step::before { display: none; }
+.progression-band .progression-step { padding: 0; }
+.progression-band .progression-step-0 { --step-color: #30373b; --step-ink: var(--rf-bone); }
+.progression-band .progression-step article { padding: clamp(28px, 3vw, 48px); }
+
+/* Robot material from the supplied Robocore project, behind the typography. */
+.progression-hero { overflow: hidden; }
+.progression-backdrop { position: absolute; inset: 0; z-index: -2; background: #080808; }
+.progression-backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: grayscale(1) brightness(.6); opacity: .34; }
+.progression-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #08080877; pointer-events: none; }
+.progression-hero::before { z-index: 0; }
+.progression-intro { position: relative; z-index: 1; width: 100%; max-width: 1440px; }
+.home-hero .progression-hero h1 { font-size: clamp(64px, 8.2vw, 144px); font-weight: 700; letter-spacing: -.075em; line-height: .9; }
+.progression-intro > p { font-size: clamp(20px, 2.5vw, 40px); line-height: 1.3; font-weight: 700; color: var(--rf-bone); max-width: none; margin-top: 48px; }
+.progression-intro > p > span { display: block; }
+.progression-intro > p > span + span { margin-top: 12px; }
+@media (max-width: 600px) {
+  .home-hero .progression-hero h1 { font-size: clamp(52px, 11vw, 76px); }
+  .progression-intro > p { font-size: clamp(20px, 4.6vw, 28px); margin-top: 36px; }
+  .progression-intro > p > span + span { margin-top: 20px; }
+}
+
+/* Selected hero: oversized display, Doto robot lettering, concise intent. */
+.home-hero .progression-hero h1 { font-size: clamp(76px, 10vw, 176px); line-height: .92; }
+.progression-intro h1 > .build-apps-line,
+.progression-intro h1 > .for-robots-line { display: block; color: var(--rf-bone); }
+.progression-intro .robots-doto { font-family: "Doto", var(--rf-font-mono); font-weight: 700; letter-spacing: -.065em; }
+.progression-intro .hero-period { color: var(--rf-orange); }
+@media (max-width: 600px) {
+  .home-hero .progression-hero h1 { font-size: clamp(48px, 10.5vw, 76px); }
+}
+
+.progression-backdrop video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: grayscale(1) brightness(.6); opacity: .34; }
+.progression-intro .robots-knockout { display: inline-block; width: 3.45em; height: 1.1em; vertical-align: -.13em; overflow: visible; }
+.progression-intro > p.progression-subtitle { font-family: var(--rf-font-body); font-size: clamp(17px, 1.7vw, 24px); font-weight: 400; line-height: 1.5; letter-spacing: 0; color: #ddd; max-width: 64ch; margin-top: 36px; }
+
+.progression-intro .robots-knockout { width: 3.15em; height: .925em; vertical-align: -.08em; }
+.progression-intro .robots-knockout { overflow: hidden; }
+
+.progression-intro .robots-knockout { width: 3em; height: .83em; vertical-align: -.04em; }
+.progression-hero { min-height: calc(95svh - 64px); }
+.home-hero:has(.progression-hero) { min-height: 0; }
+
+/* The headline and product sections share the first desktop screen. */
+.home-hero:has(.progression-hero) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-top: 64px;
+}
+.home-hero:has(.progression-hero) > .ring-exploration { flex: 1; display: flex; }
+.progression-hero {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: clamp(32px, 4vh, 56px) 24px;
+  gap: 0;
+}
+.home-hero .progression-hero h1 { font-size: clamp(64px, 8vw, 144px); }
+.progression-intro .hero-light-word { font-weight: 400; }
+.home-hero:has(.progression-hero) > .reference-products { flex: 0 0 auto; }
+.home-hero:has(.progression-hero) .reference-product { padding: clamp(24px, 2.5vw, 40px) clamp(24px, 4vw, 64px); }
+.home-hero:has(.progression-hero) .reference-product h2 { font-size: clamp(30px, 3vw, 48px); margin: 16px 0 12px; }
+.home-hero:has(.progression-hero) .reference-product p { margin-bottom: 20px; font-size: 16px; }
+@media (max-width: 640px) {
+  .home-hero .progression-hero h1 { font-size: clamp(48px, 10.5vw, 72px); }
+  .progression-hero { padding-block: 48px; }
+}
+
+
+/* Lunchbox artwork sits beneath the existing engineering grid and headline. */
+.progression-backdrop img { display: block; filter: none; opacity: .8; object-position: center; }
+.progression-hero::after { background: rgb(8 8 8 / .28); }
+
+/* Fit the entire Lunchbox illustration instead of cropping its robot. */
+.progression-backdrop {
+  padding: clamp(16px, 2vw, 32px);
+  background: var(--rf-graphite);
+}
+.progression-backdrop img {
+  object-fit: contain;
+  object-position: right center;
+}
+@media (max-width: 640px) {
+  .progression-backdrop { padding: 12px; }
+}
+
+/* Give the opening artwork room, then continue into the product stories. */
+.home-hero:has(.progression-hero) { min-height: 88svh; padding-bottom: 0; }
+.progression-hero { padding-block: clamp(56px, 7vh, 96px); }
+.progression-intro > p.progression-subtitle { max-width: 44ch; margin: 28px auto 0; text-wrap: balance; }
+@media (max-width: 640px) {
+  .home-hero:has(.progression-hero) { min-height: 82svh; }
+  .progression-intro > p.progression-subtitle { font-size: 17px; }
+}
+
+.progression-intro { text-align: left; }
+.progression-intro > p.progression-subtitle {
+  margin: 24px 0 0;
+  max-width: 52ch;
+  font: 400 clamp(15px, 1.25vw, 18px)/1.6 var(--rf-font-body);
+  letter-spacing: 0;
+  color: #b9bec1;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+/* The selected hero fills one viewport, including its navigation space. */
+.home-hero:has(.progression-hero) { min-height: 100svh; }
+
+/* Let the illustration meet the hero edges without an inset frame. */
+.progression-backdrop { padding: 0; background: var(--rf-graphite); }
+.progression-backdrop img { border: 0; border-radius: 0; }
+.progression-hero { background-color: var(--rf-graphite); }

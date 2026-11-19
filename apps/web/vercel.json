@@ -1,0 +1,35 @@
+{
+  "buildCommand": "cd ../.. && pnpm --filter @ringfour/web build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/sdk",
+      "destination": "/sdk/index.html"
+    },
+    {
+      "source": "/studio",
+      "destination": "/studio/index.html"
+    },
+    {
+      "source": "/robots",
+      "destination": "/robots/index.html"
+    },
+    {
+      "source": "/robots/xlerobot",
+      "destination": "/robots/xlerobot/index.html"
+    },
+    {
+      "source": "/robots/so-101",
+      "destination": "/robots/so-101/index.html"
+    },
+    {
+      "source": "/robots/lekiwi",
+      "destination": "/robots/lekiwi/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "installCommand": "cd ../.. && pnpm install --frozen-lockfile"
+}

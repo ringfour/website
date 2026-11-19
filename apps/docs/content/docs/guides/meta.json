@@ -1,0 +1,11 @@
+{
+  "title": "Guides",
+  "pages": [
+    "creating-a-robot-profile",
+    "connecting-ros-2-capabilities",
+    "integrating-lerobot",
+    "integrating-ai-models",
+    "building-a-ui",
+    "debugging-applications"
+  ]
+}

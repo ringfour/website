@@ -1,0 +1,19 @@
+---
+title: Running locally
+description: Local SDK connection expectations and verified boundaries.
+---
+
+# Running locally
+
+The SDK README shows a local Agent endpoint at `ws://127.0.0.1:10101`:
+
+```python
+from ringfour import Robot
+
+with Robot("ws://127.0.0.1:10101") as robot:
+    print(robot.name, robot.capabilities)
+```
+
+A running Agent must be configured with the robot profile and its ROS integration. Profile loading and Agent launch instructions vary with the deployment and are not included as a general workstation quickstart yet.
+
+The SDK's default transport tries a local Unix socket and then localhost TCP. Network motion is observation-only unless the deployment explicitly trusts it. See the SDK API reference for transport and permission details.

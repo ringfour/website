@@ -1,0 +1,22 @@
+---
+title: Robot profiles
+description: How Agent-loaded profiles describe a robot and its exposed capabilities.
+---
+
+# Robot profiles
+
+Robot-specific setup is configured on the Agent. The SDK receives local metadata such as `robot.profile`, `robot.capabilities`, and the robot description during connection.
+
+The Agent source loads a profile YAML file at startup. The profile and its ROS integration determine which resources, groups, sensors, actions, and other interfaces are exposed. The SDK does not infer morphology from a capability name.
+
+```python
+from ringfour import Robot
+
+with Robot("ws://127.0.0.1:10101") as robot:
+    print(robot.profile.model)
+    print(robot.capabilities)
+```
+
+This connection and metadata read are documented in the SDK API reference. No named hardware profile in this workspace is published as a validated website integration.
+
+> **Documentation stub:** profile authoring schema and complete profile examples need a source-reviewed, distributable sample.

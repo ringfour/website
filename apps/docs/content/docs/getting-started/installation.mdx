@@ -1,0 +1,24 @@
+---
+title: Installation
+description: SDK installation prerequisites and verified package metadata.
+---
+
+# Installation
+
+The Python distribution is named `ringfour-sdk`; its import package is `ringfour`. The repository README documents Python 3.13 for its starter mission, while SDK metadata should be checked for the exact client version constraint before installation.
+
+## Install from a checkout
+
+The SDK repository documents this development install:
+
+```sh
+uv pip install -e '.[dev]'
+```
+
+This installs from a local checkout. A release install command and package index are not published in the inspected source, so no PyPI command is provided here.
+
+## Requirements
+
+The client uses WebSockets, NumPy, and Pydantic. It does not require ROS 2 to be installed in the Python client environment. A separate Ringfour Agent and robot integration are needed to connect to hardware.
+
+> **Before deploying:** confirm the tagged SDK release, Python version, and dependency set for your target environment.

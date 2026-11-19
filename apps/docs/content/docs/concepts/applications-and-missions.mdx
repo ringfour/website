@@ -1,0 +1,12 @@
+---
+title: Applications and missions
+description: How the current source distinguishes app code from missions.
+---
+
+# Applications and missions
+
+Public product copy uses _applications_. The SDK documentation uses _missions_ for application logic executed against the robot client. Mission examples live in the separate `ringfour-missions` repository.
+
+The inspected `hello` example has a `mission.toml` manifest with `schema_version`, `name`, `entrypoint`, Python requirement, and lock-file fields, plus a Python `main.py` entrypoint. The example only prints a greeting; it does not connect to hardware.
+
+> **Documentation stub:** confirm the manifest contract, packaging lifecycle, and stable CLI invocation against a tagged platform release before publishing a runnable mission tutorial.

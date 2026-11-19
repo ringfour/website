@@ -1,35 +1,24 @@
-# Ringfour website preview
+# Ringfour website
 
-A Vite multi-page static app for the Ringfour public website. Slice 1 covers all routes and explicit placeholders; slice 2 adds the illustrative mission lifecycle progression. SDK examples and product copy follow the sibling SDK/Platform source reviewed for this implementation. It does not connect to robots, model services, Studio services, or a lead destination.
-
-## Requirements
-
-- Node.js 20.19+ or 22.12+ (Vite 7 requirement)
-- npm
+A pnpm monorepo for the Ringfour marketing site (`apps/web`) and Fumadocs documentation (`apps/docs`). The approved product and content specification is [specs.md](./specs.md); implementation findings and open assumptions live in [IMPLEMENTATION.md](./IMPLEMENTATION.md).
 
 ## Local development
 
-```sh
-npm install
-npm run dev
-```
-
-## Build and local production preview
+Requires Node.js 22+ and pnpm 10+.
 
 ```sh
-npm run build
-npm run preview
+pnpm install
+pnpm dev:web
+pnpm dev:docs
 ```
 
-Vite outputs a static site in `dist/`. The app uses separate HTML entry points for `/`, `/sdk`, `/studio`, `/privacy`, and `/404.html`, with a static HTML entry for each route. Vercel keeps directory-style trailing slashes; the local Vite preview accepts both slash forms. Vercel can deploy the Vite output as a static site; no SPA catch-all rewrite is used. Configure the production project/build only after reviewing the release gates.
+The marketing app runs at Vite's local URL. Docs run at `http://localhost:3000`. Run both builds with `pnpm build`.
 
-## Local fixture behavior
+## Vercel
 
-The homepage uses native CSS snap scrolling between its full-screen lifecycle scenes. JavaScript adds a quiet scene entrance transition; reduced-motion preferences disable both animation and snapping. The early access form validates email locally and explains that no information is sent or stored. 
-## Product content
+Create two projects from this repository and connect them to the same Git source. Set the project root to `apps/web` (Vite, domain `ringfour.eu`) or `apps/docs` (Next.js, domain `docs.ringfour.eu`). Set the install command to `cd ../.. && pnpm install --frozen-lockfile` for both projects. Their Vercel configs use workspace-aware build commands (`pnpm --filter @ringfour/web build` or `pnpm --filter @ringfour/docs build`) and resolve `@ringfour/design` from the monorepo root. Keep the shared design package inside the repository during installation. Configure the marketing project to serve `apps/web/dist` using `apps/web/vercel.json`.
 
-- `docs/claims.md`: public-claim evidence and status.
-- `docs/assets.md`: provenance, usage and replacement needs.
-- `docs/release-gates.md`: evidence, privacy, lead destination and publication dependencies.
+For DNS, add the Vercel-provided A/AAAA or CNAME records for `ringfour.eu` and the Vercel-provided CNAME for `docs.ringfour.eu`; use the exact values shown by each Vercel project and verify domains in Vercel. Deployment has not been performed or verified.
 
-The companion AI mission recipe and production lead destination are separate follow-ups. No hardware mission was run for this website. Browser preview captures are in `screenshots/` and show the actual local build; product/robot views inside them remain labeled illustrations.
+
+The marketing robot gallery is at `/robots`, with detail pages at `/robots/xlerobot`, `/robots/so-101`, and `/robots/lekiwi`. Edit catalog data in `apps/web/src/robot-catalog.ts`; route metadata and static prerendering use that data. Keep integration status tied to recorded evidence: XLeRobot currently has historical simulator acceptance; SO-101 and LeKiwi are listed with validation pending. Original project images and license files are in `apps/web/public/robots`.

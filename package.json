@@ -1,14 +1,13 @@
 {
-  "name": "ringfour-website",
+  "name": "ringfour-web",
   "private": true,
-  "version": "0.1.0",
-  "type": "module",
+  "packageManager": "pnpm@10.20.0",
+  "engines": { "node": ">=22" },
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
-  },
-  "devDependencies": {
-    "vite": "8.3.8"
+    "dev:web": "pnpm --filter @ringfour/web dev",
+    "dev:docs": "pnpm --filter @ringfour/docs dev",
+    "build": "pnpm --filter @ringfour/web build && pnpm --filter @ringfour/docs build",
+    "build:web": "pnpm --filter @ringfour/web build",
+    "build:docs": "pnpm --filter @ringfour/docs build"
   }
 }

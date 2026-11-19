@@ -1,0 +1,60 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./SpaceGrotesk-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./SpaceGrotesk-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./SpaceGrotesk-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --rf-orange: #e47a00;
+  --rf-graphite: #0b1114;
+  --rf-bone: #f5f5f5;
+  --rf-paper: #eeeeee;
+  --rf-dark: #080808;
+  --rf-dark-surface: #111111;
+  --rf-dark-inset: #191919;
+  --rf-sdk: #9568f5;
+  --rf-studio: #527f9b;
+  --rf-ready: #36b5a0;
+  --rf-danger: #b23a2a;
+  --rf-warning: #a76000;
+  --rf-font-heading:
+    "Space Grotesk", Inter, "Helvetica Neue", Arial, sans-serif;
+  --rf-font-body: Inter, "Helvetica Neue", Arial, sans-serif;
+  --rf-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --rf-content: 1280px;
+  --rf-gutter: clamp(20px, 5vw, 72px);
+  --rf-section: clamp(76px, 11vw, 144px);
+  --rf-line: #dddddd;
+  --rf-line-dark: #2b2b2b;
+  --rf-muted: #606060;
+  --rf-muted-dark: #b8b8b8;
+  --rf-surface: #ffffff;
+  --rf-accent-text: #984d00;
+  --rf-accent-text-dark: #ffb15a;
+  --rf-ready-text: #087261;
+  --rf-ready-text-dark: #66d6c0;
+  --rf-panel-radius: 0;
+  --rf-shadow-panel: 0 1px 3px #0000000f, 0 1px 2px #00000008;
+  --rf-radius: 4px;
+  --rf-action-radius: 6px;
+}
+
+@font-face {
+  font-family: "Doto";
+  src: url("./Doto-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}

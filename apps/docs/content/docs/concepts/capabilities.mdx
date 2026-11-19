@@ -1,0 +1,12 @@
+---
+title: Capabilities
+description: Capability discovery and conditional application compatibility.
+---
+
+# Capabilities
+
+A robot profile advertises the capabilities made available through its Agent. The SDK exposes discovered capabilities as `robot.capabilities`; specific resources may be absent or ambiguous.
+
+Applications can share logic only when their required interfaces are present and compatible. A capability label alone does not prove identical behavior, performance, calibration, or safety across hardware.
+
+The Python SDK documents errors such as `CapabilityNotSupported` and `AmbiguousCapability` for unavailable or ambiguous resource access. Inspect the profile and handle those conditions in application code.

@@ -1,280 +1,912 @@
-# Ringfour website: mission lifecycle and early access
+# Ringfour Website — Product, Design & Content Specification
 
-Prepared 18 November 2026. Implementation brief for Codex.
+**Version:** 0.1 — Initial website  
+**Status:** Proposed implementation specification  
+**Primary domain:** ringfour.eu  
+**Documentation:** docs.ringfour.eu
 
-## 1. Outcome
+---
 
-Build a public-facing website that explains one coherent product: write useful robot missions with Ringfour SDK, then run and supervise them with Ringfour Studio. Visitors should understand how robot capabilities, mission code, AI where useful, and human responsibility connect.
+# 1. Product positioning
 
-The homepage follows one mission through that whole experience. Two exploration pages provide technical and operational depth. The primary conversion is an early access conversation with robot vendors, integrators, and teams building robot applications.
+## Core statement
 
-Build the website before the broad Studio UI sweep. Use this work to clarify the specific product views the story needs. Begin with a polished, fully navigable local preview; enable production lead collection and publishing only when the real destination and deployment are configured. This brief authorizes specification and describes the subsequent implementation; it does not assert that the proposed product workflows already ship.
+**Build apps for robots.**
 
-## 2. Positioning and audience
+Ringfour is a Python-first platform for developing and running robot applications, with an optional operational environment for teams deploying them.
 
-Primary audience: developers and technical decision makers at robot vendors and integrators who have working robot hardware and drivers and want to build usable applications on top.
+## Product family
 
-The visitor should leave understanding:
+**Ringfour SDK — Build freely.**
 
-- SDK gives mission code a coherent interface to the robot's configured capabilities.
-- Studio connects executions with the people following progress, reviewing evidence, and responding to requests.
-- Mission code can use ordinary Python vision and language-model libraries alongside the SDK. Model choice stays with the application author.
-- Human decisions, model suggestions, robot observations, and execution outcomes have different meanings and remain distinguishable.
-- Robot/profile integration requires work. This is not universal compatibility with every robot or a replacement for vendor drivers.
+An open-source foundation for writing robot applications, integrating hardware capabilities, and running application logic.
 
-AI is a practical application ingredient, not the company's identity. Do not lead with an AI-agent pitch, provider logos, humanoid speculation, a chat-to-control interface, or claims of general robot intelligence.
+**Ringfour Studio — Operate with confidence.**
 
-Working copy to refine in context:
+A commercial environment for deploying applications, involving operators, and maintaining a traceable operational history.
 
-> Write the mission. Keep people in the loop.
->
-> Build robot behavior in Python. Follow its progress, review what it sees, and bring a person in when a decision needs one.
+## Messaging principles
 
-The supporting copy must name Ringfour SDK and Studio near the opening. The short headline is not sufficient on its own. Avoid vague claims such as “safe autonomy,” “works with any robot,” “production ready,” or “complete audit trail.”
+- Use **apps** and **applications** in prominent public copy.
+- Use **missions** when explaining the SDK's underlying execution model.
+- Emphasize Python, developer flexibility, existing robotics ecosystems, and real workflows.
+- Make robotics accessible without pretending the underlying engineering is trivial.
+- Explain capabilities rather than relying on abstract promises.
+- Keep AI integration visible, but do not position Ringfour as exclusively an AI platform.
+- Do not claim hardware independence without explaining capability requirements.
+- Do not claim Ringfour automatically makes a robot safe or legally compliant.
+- Avoid terms such as "agentic orchestration," "governed physical AI," and "revolutionizing robotics."
 
-## 3. Existing sources and evidence boundary
+---
 
-Inspect these sources before implementing, and recheck them because product work is ongoing:
+# 2. Global navigation
 
-| Source | Use |
-| --- | --- |
-| `/Users/cdr/Work/ringfour/AGENTS.md` | Workspace working instructions. |
-| `/Users/cdr/Work/ringfour/design/design_system/README.md` | Visual direction and component usage. |
-| `/Users/cdr/Work/ringfour/design/design_system/{tokens.css,base.css,components.css}` | Existing design tokens and primitives. |
-| `/Users/cdr/Work/ringfour/design/design_system/logo.svg` | Supplied identity. Preserve artwork. |
-| `/Users/cdr/Work/ringfour/design/design_system/assets/fonts/` | Space Grotesk and license. |
-| `/Users/cdr/Work/ringfour/ringfour-sdk/docs/api-reference.md` | Current robot SDK APIs and their actual semantics. |
-| `/Users/cdr/Work/ringfour/ringfour-sdk/PLATFORM_INTEGRATION.md` | Independence of robot SDK and optional Platform integration. |
-| `/Users/cdr/Work/ringfour/platform/packages/python-runtime/src/ringfour_runtime/` | Current `logbook` and `artifacts` clients. |
-| `/Users/cdr/Work/ringfour/platform/docs/ringfour-demo-milestones.md` | Intended Logbook → HITL → mission UI → UX sweep sequence. |
-| `/Users/cdr/Work/ringfour/platform/docs/milestones/09-hitl.md` | Proposed durable human interaction behavior. |
-| `/Users/cdr/Work/ringfour/missions/spin-photos/` | Existing camera/artifact mission implementation reference; it commands motion, so do not run it during website work. |
-| `/Users/cdr/Work/ringfour/platform/apps/console/` | Existing Console screens and vocabulary; verify current status before recording. |
-| `/Users/cdr/Work/robocore-sdk/robocore-ui/` | Historical optional Gradio helpers; reference only, not proof of current Studio integration. |
+Desktop navigation:
 
-Read-only inspection for this brief found SDK camera access and operation semantics, Platform Logbook/artifact clients, and a photo mission. The runtime package exports `artifacts` and `logbook`; that alone does not establish a shipped HITL client. Milestone documents describe intended work and can lag implementation. Neither source availability nor an old evidence document establishes acceptance of today's full demo.
+**Ringfour** | SDK | Studio | Docs | GitHub
 
-Maintain `docs/claims.md` during implementation. For each public claim record the source, inspected commit/version where available, validation, and status: demonstrated, implemented but unverified, planned, or illustrative. Code presence is not hardware proof. Mark fixture-based UI as illustrative and recorded media as a recorded demonstration. Promote claims only after validation.
+Primary CTA: **Get started**
 
-## 4. Pages and navigation
+Navigation behavior:
 
-| Route | Purpose | Primary next step |
-| --- | --- | --- |
-| `/` | Follow one mission from robot capability to human decision and evidence. | Join early access. |
-| `/sdk` | Explain capability discovery, mission authoring, ordinary Python/AI integration, and integration requirements. | Try a verified example or join early access. |
-| `/studio` | Explain running executions, progress, mission UI, human requests, and evidence. | Join early access. |
-| `/privacy` | Explain the real signup data handling and contact route once configured. | Return to the form/site. |
+- Ringfour logo returns to homepage.
+- SDK opens `/sdk`.
+- Studio opens `/studio`.
+- Docs opens `https://docs.ringfour.eu`.
+- GitHub opens the Ringfour organization or SDK repository.
+- Get started opens the documentation quickstart.
+- Keep the navigation compact and visible, with no large product mega-menu.
+- On mobile, use a conventional accessible menu.
 
-Header: logo/home, Explore SDK, Explore Studio, Join early access. Keep a usable version available through the story. Footer: the same destinations, verified repository/docs links, a real contact route when supplied, and privacy.
+Footer:
 
-The SDK can be tried independently; present Studio as the connected operational experience. Avoid separate competing product pitches, pricing tiers, a feature catalogue, fleet scheduling promises, or a platform architecture tour on the homepage.
+**Ringfour**  
+Build apps for robots.
 
-## 5. Homepage storyboard
+Links: SDK · Studio · Documentation · GitHub · Contact
 
-Use one named mission, one robot, one inspection point, and one consistent execution throughout. Proposed mission: inspect a known station, capture an image, get a model-assisted assessment, ask a person to review, and record the outcome. Prefer Base101 if that exact workflow can be qualified. Do not expand the product to make an elaborate demo possible.
+Include appropriate legal, privacy, licensing, and company details once finalized.
 
-The first capture can be stationary. Show navigation only after that specific robot/profile/route is verified. The useful next step can be recording an operator disposition; it need not involve manipulating an object or starting another physical action.
+---
 
-Chapter numbers below organize implementation; they are not decorative on-page labels.
+# 3. Homepage — `/`
 
-| Chapter | Visitor learns | Visual/evidence | Transition |
-| --- | --- | --- | --- |
-| Opening | What Ringfour does and who it is for. | Readable headline, supporting description, real robot poster/short clip, both exploration links, early access CTA. | Robot context remains as mission code appears. |
-| Robot capabilities | Code addresses the capabilities exposed by a configured robot. | Small real discovery snippet and only the capabilities used here. One sentence explains the vendor-driver/Agent/profile prerequisite. | Relevant camera capability connects to the mission. |
-| Mission code | The application is ordinary Python with explicit behavior. | Short excerpt from the eventual runnable recipe. Show camera capture and application logic; link the full example. | A submitted execution and robot clip share the mission identity. |
-| Working with a model | A model can help interpret an observation. | Same captured image, a structured model suggestion, and visible mission validation. A short note distinguishes local inference from optional external calls. | Suggestion becomes evidence attached to a human request. |
-| Human decision | The author chooses where a person is involved. | Real or clearly labeled illustrative Studio request with the image, suggestion, finite choices, and pending state. | A response is recorded, then the mission applies the accepted outcome. |
-| Mission interface and progress | Studio links to the mission's own UI while preserving execution context. | Qualified Gradio integration recording when available; otherwise a visibly illustrative target view. Retain separate execution status. | Focus moves from the active execution to its history. |
-| Evidence and result | Observations, suggestions, responses, and outcomes remain understandable. | Same photo and timeline; show actor/time where available. A stored image supports a claim, but does not prove that claim. | Compact summary leads to signup. |
-| Invitation | There is a concrete way to try Ringfour with your robot. | “Build your first mission with us.” Join early access; SDK and Studio links remain available. | Ordinary accessible form. |
+## Purpose
 
-Place the AI moment inside the lifecycle. Do not give it a separate spectacular universe or imply that every mission needs AI. The SDK page should make a deterministic mission path equally clear.
+Introduce Ringfour as a complete robotics application platform without turning the homepage into technical documentation or an enterprise sales presentation.
 
-The story must be understandable in a quick skim without running every transition. Start with layout, stills, and copy. Add motion after the static sequence communicates clearly.
+The homepage must establish the platform's identity and immediately expose its two products.
 
-## 6. AI integration: product explanation and demonstration contract
+## Section 1 — Introduction
 
-### Message
+**Headline**
 
-Working section title: **Use the models your mission needs.**
+# Build apps for robots.
 
-Working explanation: “Use a vision model to inspect an image or an LLM to interpret a result. Keep application rules in mission code, choose where a person reviews a decision, and record the evidence.”
+**Body**
 
-Use this only with the demonstrated scope stated nearby. Ringfour does not make model answers correct, supply a certified safety controller, or automatically enforce every application policy. A hosted stop is an operational request and can be delayed or unavailable during network loss. Independent physical stopping arrangements remain part of the robot integration.
+From your first prototype to real-world applications. Build with Python, connect your existing robotics stack, and bring your applications to life with Ringfour.
 
-### Explain the actual boundary
+**Primary CTA:** Explore the SDK  
+**Secondary CTA:** Discover Studio
 
-```text
-SDK observation → mission-owned model call → typed/validated suggestion
-                                            ↓
-                              explicit application policy
-                                            ↓
-                       human review where the mission requires it
-                                            ↓
-                    allowed SDK operation or recorded disposition
+**Visual direction**
 
-Optional Platform runtime: evidence, intentional Logbook entries, human request
-Agent / robot integration: admission, configured operation constraints and cleanup
-```
+Compact editorial composition. Strong Space Grotesk typography. Dark graphite background with restrained orange accents.
 
-This is an application pattern. The website must not imply that the diagram represents an existing universal Ringfour AI policy engine. The same applies to any controls illustrated in a prototype.
+Do not use a fullscreen hero, robot photography, floating illustrations, or a large decorative animation.
 
-### Two small integration recipes
+The next section should begin naturally within or close to the initial desktop viewport.
 
-Specify companion examples, not a new AI subsystem. They are separate deliverables from the website shell:
+## Section 2 — Product introduction
 
-1. **Local vision:** get an image through a named SDK camera; run one selected, pinned local model through its ordinary library; validate a narrow result; show the image and suggestion. Preload/cache the model for the recorded run and document its hardware needs, license, and download size. Begin with observation and human disposition, without model-directed movement.
-2. **Optional LLM:** use a separately configured client to turn selected inspection metadata into a short operator summary or finite issue classification. In the first recipe send only explicitly selected text fields; no raw camera image by default. A vision-capable cloud example can follow with explicit image-sharing configuration. Missing keys or unavailable services produce an honest unavailable state.
+**Headline**
 
-Choose and verify actual model/library versions when implementing the recipes. Do not add a provider registry, model training, universal tool agent, new model-serving service, or provider dependency to core `ringfour-sdk`. No `robot.ai()` API is implied. Mission-local helpers such as `assess_image()` must be clearly identified as example code.
+## Two sides of building robots.
 
-The site is a prerecorded/deterministic presentation. It must never embed provider keys, contact a model service with visitor data, connect to a real robot, or issue hardware commands. Replay interactions affect website fixtures only and are visibly presented as a demo.
+**Body**
 
-### Requirements for the companion demo
+The freedom to build what you want. The tools to operate it when it matters.
 
-- Treat model output, OCR, retrieved text, and tool arguments as untrusted input. Parse a narrow schema; reject unknown actions, invalid enums, non-finite values, oversized output, and malformed data. Do not execute generated Python, shell, arbitrary URLs, or arbitrary SDK method names.
-- Keep model helpers separate from effectful robot authority. Give them observation data, not credentials or an unrestricted robot object. Application code maps any accepted choice to a small reviewed operation with fixed bounds. Structured output and prompt instructions alone do not establish safety.
-- The first demonstration requires explicit human review of any AI suggestion that would change physical behavior. A response applies to the displayed proposal and evidence; changed inputs or a changed plan require a new review. Approval does not bypass Agent policy, interlocks, or the independent stopping arrangement.
-- Schema validity does not establish semantic correctness. Test confidently wrong outputs. Do not present a model's self-reported confidence as a calibrated safety measure. Ambiguous/invalid results remain unresolved or take a mission-defined non-effectful outcome.
-- Record the capture identity/time and inference start/end. Use a deadline for the model result and check relevant fresh robot state before any later effect. Do not compare timestamps from unrelated clock domains or treat a historical image as current geometry.
-- Configure finite inference and request deadlines in the recipe, expose their actual values, and test them. A blocked model call must not block the event loop or the application's cancellation/control handling. Use a killable worker process for potentially unbounded local inference; merely timing out a thread wait does not terminate the computation. Verify the deployed daemon/Runner control behavior separately before making a responsiveness claim.
-- On unavailable inference, malformed output, timeout, stale input, missing approval, or lost connectivity, do not fabricate a successful assessment or approval. Define the stationary/waiting/abort path for this robot and mission. Do not introduce automatic motion retries. Reconcile uncertain SDK command acceptance using the actual documented protocol before any retry.
-- External inference is explicit opt-in configuration. State what data goes where. Keep secrets in deployment configuration, never the website, mission source, browser bundle, logs, screenshots, or artifacts. A local model does not by itself make the complete SDK + Studio workflow offline.
-- Store selected observations, model identity/version where available, result status, validated suggestion, application decision, and human response attribution where supported. Avoid raw prompts/responses by default, secrets, personal data, and hidden chain-of-thought. Retention and deletion claims must match implemented behavior. No automatic customer-data training or third-party sharing is implied.
-- In the UI distinguish “model suggested,” “operator accepted,” “command accepted,” and “measured outcome.” Do not convert an API acknowledgement into proof of physical success. A locally queued artifact is not yet proof of hosted availability.
+### Ringfour SDK
 
-### Code presentation
+**Build freely.**
 
-Display a short excerpt from a tested companion recipe once available. Until then use a visibly conceptual flow; do not fabricate imports or function signatures for HITL, mission UI, or AI helpers. The full example must list prerequisites, dependencies, configuration, observation-only behavior, data-sharing settings, failure outcomes, and exactly what was validated on hardware.
+Write robot applications in Python, connect to existing capabilities, and experiment without rebuilding your software stack.
 
-“Easy to integrate” should be supported by a small readable adapter and reproducible setup. Do not promise a fixed five-minute robot onboarding time while driver/profile/model setup remains necessary.
+Open source. Built for developers.
 
-## 7. SDK page
+**CTA:** Explore the SDK
 
-Organize around the author's work:
+### Ringfour Studio
 
-1. Connect to a configured robot and inspect capabilities.
-2. Read observations and call explicit operations through the documented interface.
-3. Write ordinary mission logic, with deterministic code and optional vision/LLM calls.
-4. Add the optional Platform runtime for intentional events, artifacts, and verified HITL APIs as they become available.
-5. Run independently or use Studio for the connected experience.
+**Operate with confidence.**
 
-Include one small, verified connection/camera example and links to the actual API reference/full recipe. Show model helpers as application code. Explain robot vendor drivers, Agent configuration/profile, advertised capabilities, and deployment motion permissions without suggesting a camera connection grants control authority.
+Manage application deployments, involve people in important decisions, and understand what happened across your robots.
 
-Explain core boundaries in a compact “What you need” section. Cover model hardware requirements and external data sharing in the recipe details, rather than burying the main page in architecture. Link only verified public resources; use early access when the destination is private or unavailable. Do not ship dead quickstart buttons.
+Built for teams bringing robotics into the real world.
 
-## 8. Studio page
+**CTA:** Explore Studio
 
-Present the same mission through three meaningful views: robot context, active execution, and history/evidence. Show progress, an outstanding request, and mission UI access in context rather than listing backend entities.
+**Visual direction**
 
-Each view answers: what is happening, what needs my attention, and what can I do next? Keep execution state, connectivity, UI availability, and artifact delivery distinct. A request remains pending until the actual workflow accepts the response. Show offline/pending states where relevant.
+Two distinct editorial compositions rather than generic matching feature cards.
 
-Use current screenshots/recordings or clearly marked target designs. Capture only the slices required for the story; a complete Console redesign is not a prerequisite for a local website prototype. Remote mission UI and durable HITL claims are gated on verified end-to-end behavior.
+SDK uses a restrained violet accent and real code or terminal material.
 
-## 9. Visual and motion direction
+Studio uses muted steel blue and genuine product interface material.
 
-Reference: https://www.hellorobo.co/ for scale, typography, and generous composition. Build an original Ringfour presentation with quieter pacing. Do not reuse its assets, copy, effects wholesale, or its service-agency positioning.
+## Section 3 — The development philosophy
 
-Reuse the existing system: near-black `#080808`, surface `#111111`, inset `#191919`; orange actions, teal readiness, red errors; Space Grotesk Bold titles; Inter/system reading text; square panels and restrained elevation; existing logo. Purple remains restricted to the existing 1 px gradient separator. Preserve font licenses and avoid blocking third-party font requests.
+**Headline**
 
-The current design-system preview excludes photos/screenshots. For this website, the user's explicit lifecycle direction authorizes real robot footage and product recordings as narrative content. Preserve the underlying typography, tokens, components, and identity; do not modify the shared system to relax it globally. Use existing preview layouts as references, not as the website's product story.
+## Your robot. Your code.
 
-Motion rules:
+**Body**
 
-- One primary moving element per scene, with readable stable text.
-- Native page scrolling; no wheel interception, forced scroll snapping, artificial pointer, or nested scroll trap.
-- One sticky visual stage on larger screens is acceptable. Semantic text remains in document order and usable when sticky positioning/animation fails.
-- Prefer opacity/transforms and a small number of meaningful spatial handoffs. No continuous letter scrambling, background noise animations, flashing, or decorative marquees.
-- Mobile uses an intentional vertical sequence with appropriately cropped media. No miniature desktop Studio screens with illegible labels.
-- Reduced motion disables scroll scrubbing, parallax, autoplay, and animated rearrangements. Keep useful stills, normal reading order, and explicit replay controls.
-- Silent clips only; provide controls and text descriptions/captions where needed to communicate the event. Pause offscreen/background media. Do not require watching video to understand the product.
-- Keep the title, first CTA, and navigation usable before animation/media loads. Browser history, anchor links, keyboard navigation, focus visibility, zoom, and back navigation must work.
+Robotics software already has enough moving parts. Ringfour gives application logic a place of its own, so you can focus on what your robot should do instead of rebuilding the machinery around it.
 
-## 10. Content and asset production
+Work with Python, connect to ROS 2, and build on the tools you already know.
 
-Maintain `docs/assets.md` with chapter, filename, intended crop, source, rights/permission, actual vs illustrative status, and replacement needs. Use controlled robot footage and synthetic inspection subjects to avoid bystander/customer data. Do not display vendor/customer logos as endorsements without permission.
+**Supporting labels**
 
-Minimum asset list:
+Python · ROS 2 · Open source
 
-- Supplied Ringfour logo and licensed fonts.
-- Robot hero poster and short wide/mobile clips.
-- The full mission source and selected code excerpts.
-- One inspection image reused consistently throughout the story.
-- Model result, review request, response, and terminal/continuing outcome from the same run where feasible.
-- Studio recordings/stills and the mission-defined UI only where qualified.
-- Logbook view linking the photo and recorded decision.
+**CTA:** See how the SDK works
 
-Create tasteful labeled placeholders where media is missing. Add stable media slots so later recordings can replace them without rebuilding the layout. Do not source unrelated robot footage or invent customer/testimonial statistics to fill gaps.
+**Visual direction**
 
-Keep `docs/release-gates.md` listing missing real media and unverified features. A fixture prototype is useful and reviewable; an unlabeled fixture is not a demonstrated product.
+A real, validated SDK code example. Prefer a compact snippet over an elaborate architecture diagram.
 
-## 11. Early access and basic site behavior
+Do not invent API methods for the published example.
 
-CTA label: **Join early access**. Closing line: **Build your first mission with us.**
+## Section 4 — Robot profiles teaser
 
-Collect email (required), company/team (optional), and a short robot/use-case description (optional). Avoid a long qualification form. State that this is an invitation programme and explain that the next step is a conversation, not instant production access.
+**Headline**
 
-Implement accessible labels, appropriate validation, pending/submitting state, genuine success after durable acceptance, recoverable error with preserved input, and duplicate-submit protection. Specify a real storage/inbox destination before enabling production collection. No success toast backed only by a client timeout or console log. In an unconfigured local preview, visibly label the form as a demonstration and collect nothing remotely.
+## Different robots. One approach.
 
-Publish an accurate signup privacy page describing collected fields, purpose, actual recipient/processors and retention, deletion/contact route, and any real analytics. Leave unresolved policy details in the implementation notes, not as invented production promises. No advertising trackers or session replay by default; no signup free text, robot footage, or mission content in analytics. Add only minimal aggregate usage measurement if a concrete destination is configured.
+**Body**
 
-Give every route a useful title/description and social preview. Add favicon, meaningful links, a helpful 404, image dimensions, media posters, and lazy loading beyond the opening. Static story text and navigation must remain available without JavaScript; server-dependent actions should have an honest fallback.
+From robot arms to mobile platforms, Ringfour applications can target reusable capabilities instead of being tied to a particular machine.
 
-## 12. Implementation scope and proposed layout
+Start with an existing profile or build one for your hardware.
 
-Intended implementation workspace: `/Users/cdr/Work/ringfour/website`, empty when inspected for this brief. Verify current contents, applicable instructions, Git status, and concurrent edits before writing. Do not initialize a repository or choose a remote without checking the existing setup.
+**CTA:** Explore robot profiles
 
-This brief is saved separately under the product workspace. Respect the implementing chat's filesystem permissions; inability to write the intended directory is not authorization to bypass them.
+**Visual direction**
 
-Use a small static-first site with shared navigation, page layouts, and content-driven story chapters. If an existing stack appears, preserve it unless there is a concrete obstacle. If still empty, choose a maintained static framework after checking its official documentation, pin dependencies and a lockfile, and document the decision. Keep animation as progressive enhancement. No custom CMS, new robot API, shared authentication, new database, or production Studio coupling is needed for the website.
+Minimal. No large robot photo gallery.
 
-Suggested responsibilities; adapt names to the chosen stack:
+If ready-to-use profiles are available, show a compact list of their names and categories. Do not display unsupported robots as verified integrations.
 
-```text
-website/
-  src/pages/                  home, sdk, studio, privacy, 404
-  src/components/             navigation, story stage, code sample, media, signup
-  src/content/                chapters, copy, demo state fixtures, public links
-  src/styles/                 imported/copied design primitives and site composition
-  public/brand/               logo, fonts, licenses
-  public/media/               posters, clips, stills with stable names
-  docs/claims.md              claim status and supporting source/validation
-  docs/assets.md              media inventory and provenance
-  docs/release-gates.md       missing evidence, signup configuration, publication gates
-  README.md                   setup, build, preview, configuration, maintenance
-```
+A more substantial portability demonstration belongs on the SDK page.
 
-Copy/version the necessary design assets into the site's build inputs or use a deliberate local workspace dependency. A deployable build must not reference `/Users/cdr/...` paths or fetch local private files from the visitor's browser. Keep display fixtures separate from real external service adapters. Any illustrative demo response stays local and cannot affect robots or production Studio.
+## Section 5 — Audiences
 
-Companion AI mission code belongs in the current missions workspace after checking `/Users/cdr/Work/ringfour/missions` against `/Users/cdr/Work/ringfour/ringfour-missions` and their Git/project setup. Do not duplicate the recipe into both automatically. Website implementation does not authorize unrelated core SDK, daemon/Runner, Platform schema, or robot safety-policy changes. Track prerequisite product work separately.
+**Headline**
 
-## 13. Reviewable implementation slices
+## For people building robots.
 
-1. **Foundation and static story.** Inspect current sources; set up the site; reuse design primitives; implement all routes, draft copy, labeled media slots, navigation, and responsive static story. Deliver a local preview and screenshots. Fill initial claims/asset inventories.
-2. **Lifecycle presentation.** Add one consistent local demo fixture, code/image/Studio continuity, quiet desktop transitions, mobile composition, reduced-motion mode, and honest state labels. Verify the story works without animation.
-3. **AI recipe and real media.** As a separately reviewable follow-up, implement/validate the small observation-first recipe using real APIs, selected model dependencies, and the safeguards above. Fill the storyboard with real captures as available. Preserve explicit planned/illustrative labels for unfinished HITL/UI integration. Never run a moving mission simply to obtain website content without a separately authorized hardware session.
-4. **Conversion and publication preparation.** Connect the supplied lead destination, complete accurate privacy copy and metadata, optimize media, run acceptance checks, and produce a deployment-ready build. Show the exact final build and unresolved gates before public publication. No third-party messages, account creation, or deployment are implied by the handoff.
+**Body**
 
-After each slice, report what is implemented, what is illustrative, what was checked, and the concrete next dependency. Do not stall the website shell on missing hardware footage or turn a missing integration into an unrequested platform rewrite.
+Whether you're developing new hardware, integrating existing systems, or experimenting with AI, Ringfour gives your applications a foundation to build on.
 
-## 14. Acceptance
+**Optional compact labels**
 
-### Website
+Robot makers · Integrators · Researchers · Startups
 
-- A new visitor can identify the audience, mission-authoring role of SDK, operational role of Studio, and next action from the opening and a quick skim.
-- Every chapter refers to the same mission, robot, image, and execution. AI remains one practical step rather than replacing the product story.
-- SDK and Studio pages offer distinct useful depth, verified links, and an early access route.
-- Test at 390, 768, and 1440 px widths, 200% zoom, keyboard-only navigation, reduced motion, and JavaScript disabled. Check a Chromium browser and Safari/WebKit where available. Record any unavailable check.
-- No horizontal page overflow, hidden focus targets, unreadable screenshots, scroll traps, layout-shifting posters, or animations that obscure reading. Verify text contrast with actual tokens, including orange/teal labels.
-- Confirm route refresh/direct linking, anchors/back navigation, media fallback, all navigation/CTA destinations, and the full form success/error/duplicate flow with its configured destination or the explicit unconfigured state.
-- Inspect the production build for secrets and private absolute paths. Verify no calls to robot/model/Studio services and no data collection from fixture interactions.
-- Performance budget: opening route transfers at most 500 KB compressed excluding user-started/lazy media; no eager full-resolution video. On a recorded mobile lab run, target LCP ≤2.5 s and CLS ≤0.1; report environment and measured results. These are implementation targets, not claims about field performance. Do not advertise INP from a load-only test.
-- Run build/type/lint checks appropriate to the chosen stack. Add a compact functional smoke check for routing, critical story states, reduced-motion behavior, and real form outcomes; avoid tests that merely repeat copy.
-- Public release has no unlabeled placeholder product behavior, unverified endorsements, dead quickstart links, fabricated AI safety claims, or false form success. Clearly labeled planned functionality may remain if intentional and accurately described.
+These are non-clickable labels or brief descriptions at launch, not separate landing pages.
 
-### Companion AI recipe, when undertaken
+## Section 6 — Closing CTA
 
-- A documented fresh environment can run the observation-only local path with declared hardware/model dependencies. External LLM use requires explicit configuration and a visible data-sharing description.
-- Test malformed output, unknown action, confidently wrong suggestion, stale observation, provider outage, deadline expiry, prompt-like malicious content in an observation, cancellation during stalled inference, and missing/expired human response.
-- Expected outcomes are explicit: no unreviewed physical action in the first demo; no fabricated approval; no implicit retry of uncertain motion; a bounded inference worker can be terminated; actual robot/control stop behavior is separately measured and not inferred from a frontend animation.
-- Demonstrate selected evidence/result publication using real runtime semantics; record local queuing versus hosted availability honestly. A replay fixture does not count as end-to-end hardware validation.
+**Headline**
+
+## Make something.
+
+**Body**
+
+Start with the open-source SDK, explore the examples, and build your first robot application.
+
+**Primary CTA:** Read the docs  
+**Secondary CTA:** View on GitHub
+
+**Visual direction**
+
+Light bone background with strong graphite typography and one orange accent.
+
+---
+
+# 4. SDK page — `/sdk`
+
+## Purpose
+
+Convince developers that Ringfour is a useful, flexible foundation for robot application development.
+
+This page should explain the engineering choices and provide a direct path to working code.
+
+It should be the most technical of the three marketing pages.
+
+## Section 1 — SDK introduction
+
+**Eyebrow:** Ringfour SDK · Open source
+
+**Headline**
+
+# Build robot apps, not infrastructure.
+
+**Body**
+
+Write applications in Python, connect to your robot's capabilities, and run them with a dedicated application runtime.
+
+Spend less time assembling infrastructure and more time building what makes your robot useful.
+
+**Primary CTA:** Get started  
+**Secondary CTA:** View source
+
+**Visual direction**
+
+Light background, restrained violet accent, genuine SDK code.
+
+## Section 2 — Robot profiles
+
+**Headline**
+
+## Your hardware, your capabilities.
+
+**Body**
+
+Every robot is different. Your application logic doesn't always have to be.
+
+Robot profiles provide a way to describe and expose the capabilities of a machine, keeping hardware-specific integration separate from the applications that use it.
+
+**Supporting points**
+
+- Describe the capabilities your robot provides.
+- Connect those capabilities to existing hardware and software.
+- Build applications against explicit interfaces.
+- Reuse application logic when another robot provides the required capabilities.
+
+**CTA:** Understand robot profiles
+
+## Section 3 — Portability demonstration
+
+**Headline**
+
+## One application. Different machines.
+
+**Body**
+
+A quadruped, a humanoid, and an industrial workcell may have very little in common mechanically.
+
+But when they expose compatible capabilities, they can share application logic.
+
+Ringfour lets you build around those capabilities while keeping robot-specific implementation where it belongs.
+
+**Visual specification**
+
+A single, real application example remains fixed.
+
+Below or beside it, show three selectable technical silhouettes:
+
+- Quadruped
+- Humanoid
+- Industrial workcell
+
+Selecting a silhouette changes the displayed robot profile and its capability mapping.
+
+The example must show compatible behavior, not falsely imply that every robot can execute every application unchanged.
+
+Include a short technical explanation of the capabilities required by the application.
+
+**CTA:** Build a robot profile
+
+## Section 4 — Application execution
+
+**Headline**
+
+## Give your application a runtime.
+
+**Body**
+
+Robot applications need more than a Python entry point.
+
+Ringfour's Agent provides a dedicated execution environment with application lifecycle handling, execution boundaries, and controlled stopping behavior.
+
+Keep application logic separate from the underlying robotics middleware.
+
+**Supporting points**
+
+Application lifecycle · Execution state · Failure handling · Controlled stopping
+
+**CTA:** Understand the execution model
+
+**Technical note**
+
+Explain the Agent/daemon boundary in documentation. Avoid claiming that software-level controls replace hardware safety mechanisms.
+
+## Section 5 — ROS 2 interoperability
+
+**Headline**
+
+## Keep the robotics stack you already have.
+
+**Body**
+
+Ringfour isn't here to replace ROS 2.
+
+Keep your drivers, controllers, perception pipelines, and existing robotics integrations. Use Ringfour for the application logic that brings them together.
+
+**Supporting statement**
+
+ROS 2 handles robotics infrastructure. Ringfour gives applications a consistent way to use it.
+
+**CTA:** Explore ROS 2 integration
+
+## Section 6 — AI and learned behaviors
+
+**Headline**
+
+## Bring AI into the application.
+
+**Body**
+
+Use the models and tools that fit your robot, from traditional perception pipelines to learned policies and language-model-driven behaviors.
+
+Ringfour gives you a place to combine those capabilities with conventional application logic, explicit checks, and defined execution boundaries.
+
+**Supporting examples**
+
+LeRobot policies · LLM-driven workflows · VLA integration · Conventional robotics
+
+**CTA:** Explore AI integration
+
+**Important qualification**
+
+Do not claim that Ringfour automatically makes a VLA safe. Describe checks, interruption, admission, and controlled execution only to the extent supported by the actual implementation.
+
+## Section 7 — Developer workflow
+
+**Headline**
+
+## From code to robot.
+
+**Body**
+
+Develop locally, test your application, and run it through the Ringfour toolchain.
+
+The CLI and Agent are designed to keep the development loop straightforward, without making a cloud dashboard a prerequisite for experimentation.
+
+**Visual direction**
+
+A real terminal session showing a complete working example.
+
+The command sequence must be validated against the released CLI.
+
+**CTA:** Run your first application
+
+## Section 8 — ringfour-ui
+
+**Headline**
+
+## Give your robot an interface.
+
+**Body**
+
+Build interactive interfaces for your applications with Python and Gradio.
+
+From quick experiments to custom developer tools, ringfour-ui makes it easier to expose controls, visualize application state, and interact with your robot.
+
+**CTA:** Explore ringfour-ui
+
+**Visual direction**
+
+Show a genuine Gradio interface generated by a working example.
+
+Do not position ringfour-ui as a replacement for Studio or a general-purpose UI framework.
+
+## Section 9 — Works with
+
+**Headline**
+
+## Find your robot. Or bring your own.
+
+**Body**
+
+Start with an existing robot profile, explore its capabilities, or create an integration for your own hardware.
+
+**Profile entries**
+
+Each published profile should display:
+
+- Robot name and manufacturer
+- Robot category
+- Supported capabilities
+- Integration prerequisites
+- Validation status
+- Source repository
+- Documentation and runnable example
+
+**Status language**
+
+Tested · Community · Custom integration
+
+Only show statuses supported by actual validation.
+
+**CTA:** Browse robot profiles
+
+## Section 10 — Open source
+
+**Headline**
+
+## Built in the open.
+
+**Body**
+
+The Ringfour SDK, Agent, and developer tools are open source.
+
+Inspect the implementation, build on the interfaces, and contribute integrations for the robots and workflows you care about.
+
+**Primary CTA:** Explore GitHub  
+**Secondary CTA:** Read the documentation
+
+**Publishing requirement**
+
+Confirm the actual licenses and repository availability before publication.
+
+---
+
+# 5. Studio page — `/studio`
+
+## Purpose
+
+Explain why teams and organizations need Ringfour Studio in addition to the open-source developer foundation.
+
+Studio is the operational and commercial product.
+
+Its positioning centers on confidence, visibility, oversight, and traceability.
+
+## Section 1 — Studio introduction
+
+**Eyebrow:** Ringfour Studio
+
+**Headline**
+
+# Operate with confidence.
+
+**Body**
+
+Bring your robot applications into an environment built for real-world operations.
+
+Manage deployments, keep people involved, and maintain a clear record of what happens.
+
+**Primary CTA:** Contact us  
+**Secondary CTA:** Explore Studio
+
+**Visual direction**
+
+Dark graphite background, muted steel-blue accent, genuine Studio screenshot.
+
+No robot photography.
+
+## Section 2 — Applications and deployments
+
+**Headline**
+
+## Know what's running.
+
+**Body**
+
+Keep track of your robot applications, their revisions, and where they're deployed.
+
+Give your team a consistent place to manage application changes as your robotics projects grow.
+
+**Supporting points**
+
+Application versions · Deployment history · Robot assignments · Operational state
+
+**Visual direction**
+
+Real application-management or deployment interface.
+
+**Implementation caveat**
+
+Publish only fields and workflows currently supported by the Studio backend.
+
+## Section 3 — Human-in-the-loop
+
+**Headline**
+
+## Keep people in the loop.
+
+**Body**
+
+Some decisions shouldn't happen without a person.
+
+Bring requests from running applications into a place where operators can review them, respond, and continue the workflow.
+
+**Supporting statement**
+
+The application defines what a decision means. Studio gives people a place to make it.
+
+**Visual direction**
+
+Actual operator prompt and response interface.
+
+**Implementation caveat**
+
+This section should launch only when the corresponding HITL workflow is implemented and tested. Do not imply universal robot safety or automatic semantic understanding.
+
+## Section 4 — Logbook
+
+**Headline**
+
+## Understand what happened.
+
+**Body**
+
+When something changes, fails, or needs investigation, your team should have more than a guess.
+
+Logbook brings application events and execution history together so developers and operators can understand how an application behaved.
+
+**Supporting points**
+
+Execution history · Application events · Failures · Operator decisions, where captured
+
+**Visual direction**
+
+Real Logbook interface with representative data clearly marked as demo data if applicable.
+
+**CTA:** Explore Logbook
+
+## Section 5 — Accountability
+
+**Headline**
+
+## Built for accountable robotics.
+
+**Body**
+
+As robots move beyond prototypes, software changes and operational decisions become part of a larger responsibility.
+
+Studio is designed to help teams maintain visibility into application versions, deployments, and recorded operational events.
+
+**Supporting statement**
+
+A clearer operational history helps teams investigate problems, review changes, and support their documentation processes.
+
+## Section 6 — EU regulatory context
+
+**Headline**
+
+## Designed with European robotics in mind.
+
+**Body**
+
+The EU Machinery Regulation introduces important requirements for manufacturers and other responsible economic operators.
+
+Ringfour Studio is being developed with particular attention to software traceability, operational records, and human oversight.
+
+**Qualification**
+
+Studio can support aspects of an organization's compliance processes, but it does not make a machine compliant by itself. Applicable obligations depend on the machine, its intended use, and the manufacturer's conformity assessment.
+
+**CTA:** Discuss your requirements
+
+**Publishing requirements**
+
+- Verify all regulatory claims against Regulation (EU) 2023/1230 and applicable amendments.
+- Map implemented features to relevant provisions before claiming support for specific obligations.
+- Do not claim certification, conformity assessment, or legal compliance.
+- Do not imply all robot actions must be logged.
+- Keep this section subordinate to the product story, not as the primary hero message.
+
+## Section 7 — Commercial CTA
+
+**Headline**
+
+## Ready to take your applications further?
+
+**Body**
+
+Let's talk about how Ringfour Studio can support your robots, your team, and your operational workflows.
+
+**Primary CTA:** Get in touch
+
+Avoid an invented self-service signup or pricing page if neither is available.
+
+---
+
+# 6. Documentation — `docs.ringfour.eu`
+
+## Purpose
+
+Help developers reach a working application quickly.
+
+Documentation is part of the product, not a disguised sales funnel.
+
+## Documentation homepage
+
+**Headline**
+
+# Build your first robot app.
+
+**Body**
+
+Get started with the Ringfour SDK, connect your robot's capabilities, and run your first Python application.
+
+**Primary CTA:** Quickstart  
+**Secondary CTA:** Explore examples
+
+## Initial information architecture
+
+### Getting started
+
+1. Introduction
+2. Installation and prerequisites
+3. Your first application
+4. Running locally
+5. Understanding the development workflow
+
+### Concepts
+
+1. Applications and missions
+2. Robot profiles and capabilities
+3. Agent and execution lifecycle
+4. Execution boundaries and stopping
+5. ROS 2 integration
+
+### Guides
+
+1. Create a robot profile
+2. Connect ROS 2 capabilities
+3. Run a LeRobot policy
+4. Integrate an AI model
+5. Build a UI with ringfour-ui
+6. Debug an application
+
+### Robot profiles
+
+One page per validated integration, including hardware requirements, capabilities, source links, and a working example.
+
+### Reference
+
+Introduce detailed API, CLI, configuration, and protocol references progressively. Do not block launch on exhaustive reference coverage.
+
+## Documentation quality requirements
+
+- Quickstart commands must run against a tagged release.
+- Code examples must be tested in CI where practical.
+- Distinguish stable functionality from experimental functionality.
+- Include clear software and hardware prerequisites.
+- Show expected outputs and common errors.
+- Do not require Studio for open-source SDK tutorials.
+- Link directly to source repositories.
+- Support versioned documentation when breaking releases require it.
+
+---
+
+# 7. Robot profile catalog
+
+## Catalog page
+
+**Proposed URL:** `/robots`, or a corresponding documentation section.
+
+**Headline**
+
+# Works with your robot.
+
+**Body**
+
+Explore existing Ringfour profiles and the capabilities they provide. Find an integration for your hardware or use an existing profile as the starting point for your own.
+
+## Individual profile page
+
+**Example URL:** `/robots/so101`
+
+**Example title**
+
+Build Python applications for the SO-101 robot arm
+
+**Required content**
+
+- Robot name and category
+- Profile description
+- Supported capabilities
+- Required hardware and software
+- Installation
+- Minimal runnable example
+- Validation status
+- Known limitations
+- Source repository
+- Contribution instructions
+
+Only publish individual pages for real integrations with substantive documentation.
+
+Do not create empty compatibility pages for SEO.
+
+---
+
+# 8. Design system
+
+## Existing design foundation
+
+Use the supplied Ringfour design system as the source of truth.
+
+Preserve:
+
+- Space Grotesk for prominent headings
+- Inter for body text and operational interfaces
+- Restrained Doto accents where useful
+- Neutral light and dark surfaces
+- Square panels and tables
+- Modest control corner radii
+- Hairline dividers
+- Minimal elevation
+- Functional, readable interface copy
+
+## Color system
+
+### Parent brand
+
+Signal orange: `#E47A00`
+
+### Neutral palette
+
+Graphite: `#0B1114`  
+Bone: `#F5F5F5`  
+Paper: `#EEEEEE`  
+Dark canvas: `#080808`  
+Dark surface: `#111111`  
+Dark inset: `#191919`
+
+### Proposed product accents
+
+SDK violet: `#9568F5`  
+Studio steel blue: `#527F9B`
+
+These are proposed product identities, not yet finalized design tokens.
+
+### Functional colors
+
+Ready teal: `#36B5A0`
+
+Keep success, warning, danger, and connection-state colors semantically distinct from product branding.
+
+## Theme composition
+
+Use light and dark sections throughout the marketing website to create rhythm and emphasis.
+
+Do not force an alternating pattern.
+
+Recommended starting composition:
+
+- Homepage introduction: dark
+- SDK introduction: light
+- Studio introduction: dark
+- Documentation: predominantly light, with user-selectable theme
+- Product previews: use the theme that best presents the actual interface
+
+Respect user theme preferences where appropriate, particularly in documentation and applications. Editorial marketing section colors are not the same as an application theme toggle.
+
+## Layout
+
+- Editorial grid, not generic SaaS cards everywhere
+- Variable section heights based on content
+- Natural scrolling
+- No mandatory fullscreen sections
+- No scroll locking
+- Sticky product visuals only where they clarify a workflow
+- Responsive layouts that remain readable on laptops and mobile
+- Clear navigation and section anchors
+
+## Imagery
+
+Do not use robot photography as the main visual language.
+
+Prefer:
+
+- Real code
+- Real terminal output
+- Genuine Studio screenshots
+- Genuine ringfour-ui examples
+- Carefully typeset technical information
+- Simple capability diagrams where useful
+
+The SDK portability section may use schematic quadruped, humanoid, and workcell silhouettes.
+
+Documentation may use real hardware images when they are necessary for setup or troubleshooting.
+
+## Animation
+
+Use restrained transitions and motion.
+
+Animations must explain a concept, clarify a state change, or improve interaction.
+
+Support reduced-motion preferences.
+
+Do not animate code or interface content in ways that interfere with reading or copying.
+
+---
+
+# 9. SEO and discoverability
+
+## Proposed page titles
+
+Homepage: **Ringfour — Build Apps for Robots**
+
+SDK: **Ringfour SDK — Build Robot Apps in Python**
+
+Studio: **Ringfour Studio — Deploy and Manage Robot Applications**
+
+Docs: **Ringfour Documentation — Build Your First Robot App**
+
+Robot profiles: descriptive titles containing the actual robot model and supported development workflow.
+
+## Requirements
+
+- Unique title and description for each page
+- Semantic headings
+- Server-rendered or statically rendered crawlable content
+- Sitemap and canonical URLs
+- Search Console setup
+- Fast page loading
+- Accessible navigation
+- Cross-links between marketing, docs, and repositories
+- Useful individual robot and integration documentation
+
+Prioritize genuinely helpful technical pages over generic industry landing pages.
+
+---
+
+# 10. Implementation priorities
+
+## Launch-critical
+
+- Homepage
+- SDK page
+- Studio page
+- Documentation homepage and working quickstart
+- Shared navigation and footer
+- Light/dark editorial section system
+- Real product/code assets
+- SEO metadata and sitemap
+- Responsive behavior
+- Accessibility and reduced-motion support
+
+## Launch if ready
+
+- Robot profile catalog
+- SDK portability demonstration
+- Real ringfour-ui demo
+- HITL Studio screenshots
+- Detailed Logbook demonstration
+
+## Later
+
+- Audience-specific landing pages
+- Extensive API reference
+- Community profile submission workflow
+- Customer case studies
+- Detailed regulatory mapping
+- Expanded integration catalog
+
+---
+
+# 11. Acceptance criteria
+
+The website is ready when:
+
+1. A first-time visitor can understand Ringfour's purpose within a few seconds.
+2. A developer can identify the SDK, find the source, and reach a working quickstart without signing up for Studio.
+3. A prospective commercial customer can understand why Studio exists and what it adds.
+4. SDK and Studio feature boundaries are accurate.
+5. Every displayed robot integration is real and clearly qualified.
+6. Every published code example matches the released software.
+7. The website remains useful without animation.
+8. The layout works on mobile and common laptop viewports.
+9. Dark and light sections feel like one cohesive design system.
+10. The site does not overstate safety, compliance, AI capabilities, or product maturity.
+
+**Overall design objective:** Make Ringfour feel approachable enough to try, technically credible enough to trust, and distinctive enough to remember.
+

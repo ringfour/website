@@ -1,0 +1,43 @@
+[
+  {
+    "slug": "turtlebot3-clean",
+    "title": "File:TurtleBot3 Burger.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:TurtleBot3_Burger.jpg",
+    "artist": "Kuscu0",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized, grayscale and dark overlay."
+  },
+  {
+    "title": "Unitree G1",
+    "source": "https://commons.wikimedia.org/wiki/File:Unitree_G1.jpg",
+    "artist": "Sayanesy",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "Resized; grayscale with dark overlay."
+  },
+  {
+    "title": "Industrial robots",
+    "source": "https://commons.wikimedia.org/wiki/File:Industrial-robots.jpg",
+    "artist": "ISAPUT",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized, grayscale and darkened."
+  },
+  {
+    "title": "XLeRobot simulation view",
+    "source": "https://github.com/Vector-Wangel/XLeRobot",
+    "artist": "XLeRobotROS workspace / XLeRobot contributors",
+    "license": "Project asset",
+    "licenseUrl": "https://github.com/Vector-Wangel/XLeRobot/blob/main/LICENSE",
+    "changes": "Simulation screenshot, grayscale and darkened."
+  },
+  {
+    "title": "Legged Squad Support System",
+    "source": "https://commons.wikimedia.org/wiki/File:Legged_Squad_Support_System_robot_prototype.jpg",
+    "artist": "DARPA / US Department of Defense",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "changes": "Resized; grayscale and darkened."
+  }
+]

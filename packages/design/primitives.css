@@ -1,0 +1,47 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  font-synthesis: none;
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  font: 400 17px/1.62 var(--rf-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+button,
+a {
+  font: inherit;
+  touch-action: manipulation;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--rf-orange);
+  outline-offset: 4px;
+}
+::selection {
+  background: var(--rf-orange);
+  color: var(--rf-graphite);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

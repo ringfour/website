@@ -1,0 +1,51 @@
+---
+title: First application
+description: A verified Python client connection and the limits of the starter example.
+---
+
+# Your first application
+
+The verified SDK example connects to a running Agent and reads robot metadata:
+
+```python
+from ringfour import Robot
+
+with Robot("ws://127.0.0.1:10101") as robot:
+    print(robot.name, robot.profile.model, robot.capabilities)
+```
+
+This uses `Robot` and its `name`, `profile.model`, and `capabilities` properties documented in the SDK API reference. The Agent must already be running and reachable at that address.
+
+This is a first connection, not a motion tutorial. Motion requires a suitable robot profile, explicitly trusted deployment configuration, and the corresponding capabilities. Do not infer motion permission from a successful connection.
+
+## Mission starter
+
+The separate `ringfour-missions/hello` source contains a `mission.toml` manifest pointing at `main.py`. The manifest format and release CLI command are still being checked against the platform implementation, so it is not presented as a runnable CLI tutorial here.
+
+
+## Follow a navigation operation
+
+This example was checked against the SDK source at commit `c4b8a2c`. It has not been executed against a running robot during the website review.
+
+Before running it, configure a reachable Agent with navigation and places capabilities, motion permission, and a saved destination named `inspection`. Battery feedback is optional and may be unavailable. Review the destination and commission the robot integration before commanding hardware.
+
+```python
+from ringfour import Robot
+
+with Robot("ws://127.0.0.1:10101") as robot:
+    battery = robot.get_battery()
+    if battery is not None:
+        print("Battery:", battery.level)
+
+    goal = robot.places.get("inspection")
+    with robot.start_navigation(goal) as op:
+        for update in op.updates():
+            print(update.state, update.progress)
+
+        result = op.result()
+        print("Arrived:", result.final_pose)
+```
+
+The operation context manages cleanup of unfinished work. Iterating `updates()` observes progress; it does not submit a new navigation command. `result()` returns the navigation result or raises a typed failure. `battery.level` can be `None` when the integration has no usable level value.
+
+Source: [client](https://github.com/ringfour/ringfour-sdk/blob/c4b8a2c/ringfour/client.py), [places](https://github.com/ringfour/ringfour-sdk/blob/c4b8a2c/ringfour/autonomy.py), [operations](https://github.com/ringfour/ringfour-sdk/blob/c4b8a2c/ringfour/operations.py).
