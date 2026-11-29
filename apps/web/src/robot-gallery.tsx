@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { filterRobots, getRobotType, robotTypeFilters } from './robot-filter';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { robotDetails } from './robot-details';
 import { RobotDetailTables, RobotFactsTable } from './robot-detail-tables';
-import { robotCatalog, type RobotGalleryImage } from './robot-catalog';
+import { publicRobotCatalog, robotCatalog, type RobotGalleryImage } from './robot-catalog';
 
 type CatalogRobot = (typeof robotCatalog)[number];
 function RobotStatus({ robot }: { robot: CatalogRobot }) {
@@ -71,7 +71,8 @@ export function RobotGallery() {
   // Static pages contain all robots; apply URL filters after hydration.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  const activeType = mounted ? getRobotType(searchParams.get('type')) : 'all';
+  const showFilters = publicRobotCatalog.length > 1;
+  const activeType = mounted && showFilters ? getRobotType(searchParams.get('type')) : 'all';
   const visibleRobots = filterRobots(activeType);
   function selectType(type: string) {
     const next = new URLSearchParams(searchParams);
@@ -84,12 +85,14 @@ export function RobotGallery() {
       <h1>Robots</h1>
       <p className="robot-gallery-description">Find a robot, see what its Ringfour profile exposes, and check where the integration has been tested.</p>
     </header>
-    <div className="wrap robot-gallery-filter-bar">
-      <div className="robot-type-filters" role="group" aria-label="Filter by robot type">
-        {robotTypeFilters.map(filter => <button key={filter.value} type="button" aria-pressed={activeType === filter.value} onClick={() => selectType(filter.value)}>{filter.label}<span>{filterRobots(filter.value).length}</span></button>)}
+    {showFilters && (
+      <div className="wrap robot-gallery-filter-bar">
+        <div className="robot-type-filters" role="group" aria-label="Filter by robot type">
+          {robotTypeFilters.map(filter => <button key={filter.value} type="button" aria-pressed={activeType === filter.value} onClick={() => selectType(filter.value)}>{filter.label}<span>{filterRobots(filter.value).length}</span></button>)}
+        </div>
+        <p role="status">{visibleRobots.length} {visibleRobots.length === 1 ? 'robot' : 'robots'}</p>
       </div>
-      <p role="status">{visibleRobots.length} {visibleRobots.length === 1 ? 'robot' : 'robots'}</p>
-    </div>
+    )}
     <section className="wrap robot-gallery-grid" aria-label="Robot gallery">
       {visibleRobots.map(robot => <RobotCard key={robot.slug} robot={robot} />)}
     </section>
@@ -150,6 +153,7 @@ export function RobotDetail() {
   const { slug } = useParams();
   const robot = robotCatalog.find(entry => entry.slug === slug);
   if (!robot) return <main className="robot-gallery-page"><div className="wrap robot-gallery-intro"><h1>Robot not found.</h1><Link to="/robots">Back to the gallery</Link></div></main>;
+  if (!publicRobotCatalog.includes(robot)) return <Navigate to="/robots" replace />;
   const details = robotDetails[robot.slug];
   return <main className="robot-detail-page">
     <RobotDetailHeader key={robot.slug} robot={robot} />
@@ -158,9 +162,6 @@ export function RobotDetail() {
         {robot.facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl>
     </div>
-    <nav className="wrap robot-detail-jump" aria-label="On this robot page">
-      <a href="#capabilities">Ringfour capabilities</a><a href="#integration">Integration and setup</a><a href="#hardware">Hardware</a><a href="#cost">Cost</a><a href="#buy">Where to buy</a>
-    </nav>
     <div className="wrap robot-detail-core">
       <section id="capabilities" className="robot-data-panel">
         <h2>Ringfour capabilities</h2>
@@ -193,6 +194,6 @@ export function RobotDetail() {
         <p><a href={robot.project}>Original robot project</a>{'hardwareGuide' in robot && <> · <a href={robot.hardwareGuide}>Upstream hardware guide</a></>}</p>
       </section>
     </div>
-    <nav className="wrap robot-detail-more" aria-label="More robots"><h2>Keep exploring.</h2><div>{robotCatalog.filter(entry => entry.slug !== slug).map(entry => <Link key={entry.slug} to={`/robots/${entry.slug}`}><img src={entry.image} alt="" loading="lazy" style={{ objectPosition: entry.imagePosition }} /><span>{entry.name}</span></Link>)}</div></nav>
+    {publicRobotCatalog.length > 1 && <nav className="wrap robot-detail-more" aria-label="More robots"><h2>Keep exploring.</h2><div>{publicRobotCatalog.filter(entry => entry.slug !== slug).map(entry => <Link key={entry.slug} to={`/robots/${entry.slug}`}><img src={entry.image} alt="" loading="lazy" style={{ objectPosition: entry.imagePosition }} /><span>{entry.name}</span></Link>)}</div></nav>}
   </main>;
 }

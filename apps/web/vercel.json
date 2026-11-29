@@ -1,5 +1,6 @@
 {
   "buildCommand": "cd ../.. && pnpm --filter @ringfour/web build",
+  "framework": "vite",
   "outputDirectory": "dist",
   "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
   "routes": [
@@ -23,12 +24,11 @@
       "dest": "/robots/xlerobot/index.html"
     },
     {
-      "src": "/robots/so-101",
-      "dest": "/robots/so-101/index.html"
-    },
-    {
-      "src": "/robots/lekiwi",
-      "dest": "/robots/lekiwi/index.html"
+      "src": "/robots/(so-101|lekiwi)/?$",
+      "status": 307,
+      "headers": {
+        "Location": "/robots"
+      }
     },
     {
       "src": "/apps/?$",

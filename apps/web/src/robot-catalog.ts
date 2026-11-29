@@ -84,7 +84,10 @@ export const robotCatalog = [
   },
 ] as const;
 
+const hiddenRobotSlugs = new Set(['so-101', 'lekiwi']);
+export const publicRobotCatalog = robotCatalog.filter(robot => !hiddenRobotSlugs.has(robot.slug));
+
 export const robotPageMetadata = Object.fromEntries([
-  ['/robots', { title: 'Robot gallery — Ringfour', description: 'Explore XLeRobot, SO-101, and LeKiwi, with pictures, project references, and explicit Ringfour integration status.' }],
-  ...robotCatalog.map(robot => [`/robots/${robot.slug}`, { title: `${robot.name} — Ringfour robot gallery`, description: `${robot.kind}. ${robot.summary} Ringfour status: ${robot.status.toLowerCase()}.` }]),
+  ['/robots', { title: 'Robot gallery — Ringfour', description: 'Explore the XLeRobot Ringfour integration, with capabilities, setup information, and simulation test coverage.' }],
+  ...publicRobotCatalog.map(robot => [`/robots/${robot.slug}`, { title: `${robot.name} — Ringfour robot gallery`, description: `${robot.kind}. ${robot.summary} Ringfour status: ${robot.status.toLowerCase()}.` }]),
 ]);

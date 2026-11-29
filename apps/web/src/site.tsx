@@ -1,3 +1,4 @@
+import { StudioRequestDemo } from "./studio-request-demo";
 import { StudioTimelineDemo } from "./studio-timeline-demo";
 import { HomeStudioPreview } from "./home-studio-preview";
 import { AppDetail } from "./apps-pages";
@@ -59,10 +60,9 @@ function Header() {
         aria-label="Main navigation"
       >
         <NavLink to="/sdk">SDK</NavLink>
-        <a href="/#apps" onClick={() => setOpen(false)}>Apps</a>
         <NavLink to="/studio">Studio</NavLink>
-        <NavLink className="nav-secondary-start" to="/robots">Robots</NavLink>
-        <a href={DOCS}>Docs</a>
+        <NavLink to="/robots">Robots</NavLink>
+        <a className="nav-secondary-start" href={DOCS}>Docs</a>
         <a href={GITHUB}>GitHub</a>
       </nav>
       <div className="site-header-actions">
@@ -126,15 +126,9 @@ function HomeApps() {
   return (
     <section id="apps" className="home-apps dark" aria-labelledby="home-apps-title">
       <div className="wrap">
-        <div className="home-apps-grid">
-          <div>
-            <h2 id="home-apps-title">Build Apps around capabilities.</h2>
-            <p>A patrol App needs a robot that can navigate between waypoints. An inspection App needs a way to get a clear view of a gauge. With the Ringfour SDK, you write your App around the capabilities it needs. Publish it to your workspace, then use Studio to install and configure it on robots whose profiles provide those capabilities.</p>
-          </div>
-          <div className="home-app-portability">
-            <h3>From simulation to industrial hardware.</h3>
-            <p>Develop an App in simulation, try it on an XLeRobot, and run the same App code on a €50,000 industrial robot with a compatible Ringfour profile.</p>
-          </div>
+        <div className="home-apps-intro">
+          <h2 id="home-apps-title">Build Apps around capabilities.</h2>
+          <p>A patrol App needs a robot that can navigate between waypoints. An inspection App needs a way to get a clear view of a gauge. With the Ringfour SDK, you write your App around the capabilities it needs. Publish it to your workspace, then use Studio to install and configure it on robots whose profiles provide those capabilities.</p>
         </div>
         <div className="home-app-flow">
           <ol className="home-app-steps">
@@ -185,19 +179,6 @@ function HomeApps() {
         </div>
       </section>
     </section>
-  );
-}
-
-function StudioHubScreenshot() {
-  return (
-    <figure className="studio-screenshot">
-      <picture>
-        <source media="(max-width: 540px)" srcSet="/studio-screenshots/preview-install-mobile.webp" width="460" height="700" />
-        <img src="/studio-screenshots/preview-install.webp" width="1120" height="760" loading="lazy"
-          alt="Camera Snapshot Loop in Studio Hub with virt2 selected in the open robot picker." />
-      </picture>
-      <figcaption>Choose a compatible robot in Hub.</figcaption>
-    </figure>
   );
 }
 
@@ -261,6 +242,27 @@ function Home() {
                 <div><dt>AI teams</dt><dd>Use models and learned policies inside a robot App.</dd></div>
               </dl>
             </div>
+          </div>
+        </section>
+
+        <section className="home-app-packaging dark" aria-labelledby="home-app-packaging-title">
+          <div className="wrap">
+            <h2 id="home-app-packaging-title">Built on the tech you trust.</h2>
+            <div className="home-app-packaging-columns">
+              <div>
+                <h3>Keep your ROS 2 stack.</h3>
+                <p>Keep the drivers, controllers, and navigation you already use. A Ringfour profile gives your App access to the robot capabilities it needs.</p>
+              </div>
+              <div>
+                <h3>Use the libraries you want.</h3>
+                <p>Run a LeRobot policy with PyTorch, load an ONNX model, process images with OpenCV, or add a web UI with FastAPI or Gradio. If a Python package or native dependency runs in your target container, you can bring it along.</p>
+              </div>
+              <div>
+                <h3>Ship it all as one App.</h3>
+                <p>Use your own Dockerfile to package your code, model weights, dependencies, and UI. Publish it as one release. Studio installs and runs it on compatible robots.</p>
+              </div>
+            </div>
+            <a className="text-link" href="https://github.com/ringfour/ringfour-template">See the App template <span aria-hidden="true">→</span></a>
           </div>
         </section>
 
@@ -780,14 +782,11 @@ function Studio() {
         </section>
 
         <section id="studio" className="studio-section light" aria-labelledby="studio-install-title">
-          <div className="wrap studio-workflow-split">
-            <div>
-              <h2 id="studio-install-title">From Hub to your first run.</h2>
-              <p>Find an App in Hub or import one someone shared with you. Choose a compatible robot, install the App, and configure it for the job. Start a run in Studio and see what the robot is doing.</p>
-              <p className="studio-supporting-note">Home shows which robots are connected. Open a robot to see its installed App releases, or open a run in Logbook to check its current state.</p>
-              <p className="studio-supporting-note">For Apps that support live settings, Studio shows whether a change was applied during the run.</p>
-            </div>
-            <StudioHubScreenshot />
+          <div className="wrap">
+            <h2 id="studio-install-title">From Hub to your first run.</h2>
+            <p>Find an App in Hub or import one someone shared with you. Choose a compatible robot, install the App, and configure it for the job. Start a run in Studio and see what the robot is doing.</p>
+            <p className="studio-supporting-note">Home shows which robots are connected. Open a robot to see its installed App releases, or open a run in Logbook to check its current state.</p>
+            <p className="studio-supporting-note">For Apps that support live settings, Studio shows whether a change was applied during the run.</p>
           </div>
         </section>
 
@@ -798,14 +797,7 @@ function Studio() {
               <p>Some decisions need a person who knows the job. An App can ask for judgment while it’s running, show the operator what they need to decide, and use their answer to choose what happens next.</p>
               <p>The App decides when to ask and what each answer means. Studio gives the operator a place to respond and shows whether the robot applied the response.</p>
             </div>
-            <figure className="studio-screenshot studio-request-screenshot">
-              <picture>
-                <source media="(max-width: 540px)" srcSet="/studio-screenshots/pending-request-mobile.webp" width="460" height="310" />
-                <img src="/studio-screenshots/pending-request.webp" width="1120" height="254" loading="lazy"
-                  alt="Studio asks whether the subject is fully in frame, with Keep photo and Take another choices." />
-              </picture>
-              <figcaption>Pending operator request in a demo run</figcaption>
-            </figure>
+            <StudioRequestDemo />
           </div>
         </section>
 

@@ -6,7 +6,7 @@
   "scripts": {
     "dev:web": "pnpm --filter @ringfour/web dev",
     "dev:docs": "pnpm --filter @ringfour/docs dev",
-    "build": "pnpm --filter @ringfour/web build && pnpm --filter @ringfour/docs build",
+    "build": "pnpm --filter @ringfour/web build",
     "build:web": "pnpm --filter @ringfour/web build",
     "build:docs": "pnpm --filter @ringfour/docs build"
   }

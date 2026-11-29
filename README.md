@@ -12,11 +12,13 @@ pnpm dev:web
 pnpm dev:docs
 ```
 
-The marketing app runs at Vite's local URL. Docs run at `http://localhost:3000`. Run both builds with `pnpm build`.
+The marketing app runs at Vite's local URL. Docs run at `http://localhost:3000`. Run the marketing build with `pnpm build` and the optional Docs build with `pnpm build:docs`.
 
 ## Vercel
 
-Create two projects from this repository and connect them to the same Git source. Set the project root to `apps/web` (Vite, domain `ringfour.eu`) or `apps/docs` (Next.js, domain `docs.ringfour.eu`). Set the install command to `cd ../.. && pnpm install --frozen-lockfile` for both projects. Their Vercel configs use workspace-aware build commands (`pnpm --filter @ringfour/web build` or `pnpm --filter @ringfour/docs build`) and resolve `@ringfour/design` from the monorepo root. Keep the shared design package inside the repository during installation. Configure the marketing project to serve `apps/web/dist` using `apps/web/vercel.json`.
+For the marketing deployment, set the project root to `apps/web` and connect `ringfour.eu`. Its Vercel config selects Vite, installs from the workspace root, builds only `@ringfour/web`, and serves `dist` relative to `apps/web`.
+
+The Docs project's Vercel build is paused through the ignore command in `apps/docs/vercel.json`. Remove that command when Docs deployments should resume. Use `apps/docs` as the Docs project root and the default Next.js output directory.
 
 For DNS, add the Vercel-provided A/AAAA or CNAME records for `ringfour.eu` and the Vercel-provided CNAME for `docs.ringfour.eu`; use the exact values shown by each Vercel project and verify domains in Vercel. Deployment has not been performed or verified.
 

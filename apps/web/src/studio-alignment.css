@@ -296,17 +296,6 @@
 .home-demo-app {
   scroll-margin-top: 20px;
 }
-.home-app-portability {
-  padding: clamp(18px, 2.5vw, 32px);
-  border-left: 2px solid var(--rf-orange);
-  background: var(--rf-dark-surface);
-}
-.home-app-portability h3 {
-  max-width: 22ch;
-  margin: 0;
-  font: 500 clamp(23px, 3vw, 39px)/1.12 var(--rf-font-heading);
-  letter-spacing: -.04em;
-}
 .home-app-flow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

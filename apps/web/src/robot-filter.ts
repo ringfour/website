@@ -1,4 +1,4 @@
-import { robotCatalog } from './robot-catalog';
+import { publicRobotCatalog } from './robot-catalog';
 import { robotDetails } from './robot-details';
 
 export const robotTypeFilters = [
@@ -11,5 +11,5 @@ export function getRobotType(value: string | null) {
 }
 export function filterRobots(value: string | null) {
   const type = getRobotType(value);
-  return robotCatalog.filter(robot => type === 'all' || robotDetails[robot.slug].type === type);
+  return publicRobotCatalog.filter(robot => type === 'all' || robotDetails[robot.slug].type === type);
 }
