@@ -508,6 +508,11 @@
   align-items: center;
   gap: var(--studio-gap);
 }
+.studio-hub-illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 @media (min-width: 851px) {
   .studio-decision-layout { grid-template-columns: minmax(0, 1fr) minmax(0, .6fr); }
   .studio-decision-layout > div { grid-area: 1 / 2; }

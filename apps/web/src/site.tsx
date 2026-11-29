@@ -782,11 +782,15 @@ function Studio() {
         </section>
 
         <section id="studio" className="studio-section light" aria-labelledby="studio-install-title">
-          <div className="wrap">
-            <h2 id="studio-install-title">From Hub to your first run.</h2>
-            <p>Find an App in Hub or import one someone shared with you. Choose a compatible robot, install the App, and configure it for the job. Start a run in Studio and see what the robot is doing.</p>
-            <p className="studio-supporting-note">Home shows which robots are connected. Open a robot to see its installed App releases, or open a run in Logbook to check its current state.</p>
-            <p className="studio-supporting-note">For Apps that support live settings, Studio shows whether a change was applied during the run.</p>
+          <div className="wrap studio-workflow-split">
+            <div>
+              <h2 id="studio-install-title">From Hub to your first run.</h2>
+              <p>Find an App in Hub or import one someone shared with you. Choose a compatible robot, install the App, and configure it for the job. Start a run in Studio and see what the robot is doing.</p>
+              <p className="studio-supporting-note">Home shows which robots are connected. Open a robot to see its installed App releases, or open a run in Logbook to check its current state.</p>
+              <p className="studio-supporting-note">For Apps that support live settings, Studio shows whether a change was applied during the run.</p>
+            </div>
+            <img className="studio-hub-illustration" src="/images/app_tile.png" width="1672" height="941" loading="lazy"
+              alt="An App tile connected to a robot with a play symbol above it." />
           </div>
         </section>
 
