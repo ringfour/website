@@ -18,10 +18,21 @@ This uses `Robot` and its `name`, `profile.model`, and `capabilities` properties
 
 This is a first connection, not a motion tutorial. Motion requires a suitable robot profile, explicitly trusted deployment configuration, and the corresponding capabilities. Do not infer motion permission from a successful connection.
 
-## Mission starter
+## Read a camera frame
 
-The separate `ringfour-missions/hello` source contains a `mission.toml` manifest pointing at `main.py`. The manifest format and release CLI command are still being checked against the platform implementation, so it is not presented as a runnable CLI tutorial here.
+Start a reachable Agent with an active camera named `base`. Change the name to match your profile and the URL to match your Agent. This local workflow uses the SDK and Agent without a Studio account. See [Running locally](/docs/getting-started/running-locally) for connection options.
 
+```python
+from ringfour import Robot
+
+url = "ws://127.0.0.1:10101"
+with Robot(url, transport="net") as robot:
+    camera = robot.cameras["base"]
+    frame = camera.get_frame()
+    print(frame.image.shape, frame.image.dtype)
+```
+
+To package and run an application through the Platform, follow the [CLI guide](/docs/reference/cli).
 
 ## Follow a navigation operation
 

@@ -164,17 +164,28 @@ export function ConceptTimeline() {
   </section>;
 }
 
-export function ProgressionHero() {
-  return <section className="progression-hero">
-    <div className="progression-backdrop" aria-hidden="true"><img src="/lunchbox.png" alt="" width="1672" height="941" fetchPriority="high" /></div>
-    <div className="progression-intro">
-      <h1 aria-label="Build apps for robots.">
-        <span className="build-apps-line"><span className="hero-light-word">Build</span> apps</span>
-        <span className="for-robots-line"><span className="hero-light-word">for</span> robots<span className="hero-period">.</span></span>
-      </h1>
-      <p className="progression-subtitle">Write robot apps in Python. Keep your stack. Make something useful.</p>
+export function ProgressionHero({ studioUrl }: { studioUrl?: string }) {
+  return (
+    <div className="workbench-hero">
+      <div className="workbench-stage">
+        <div className="workbench-copy">
+          <h1><span>Build apps</span> <span>for robots.</span></h1>
+          {studioUrl && <div className="actions workbench-actions">
+            <a className="button button-orange" href="/sdk">Explore the SDK</a>
+            <a className="button button-line" href={studioUrl}>Open Studio</a>
+          </div>}
+        </div>
+        <div className="workbench-art">
+          <img src="/lunchbox.png" alt="A robot arm lowers a sandwich into an open lunchbox on a workbench." width="1672" height="941" fetchPriority="high" />
+        </div>
+      </div>
+      <div className="workbench-statements">
+        <p>Give robots useful work.</p>
+        <p>Change what they do.</p>
+        <p>See what’s running and step in when it matters.</p>
+      </div>
     </div>
-  </section>;
+  );
 }
 
 const choices = [EditorialHero, EngineeredObjectHero, ApplicationConnectionHero, TechnicalEditorialHero, WovenSystemHero, LivingSystemHero, ResponsiveSystemHero, OriginalWithRingsHero, ProgressionHero];

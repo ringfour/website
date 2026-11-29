@@ -15,18 +15,6 @@ with Robot("ws://127.0.0.1:10101") as robot:
         result = op.result()
         print("Arrived:", result.final_pose)`;
 
-// This fixed example is source-reviewed, not an editable Python interpreter.
-function PythonCode() {
-  const tokens = homePythonExample.split(/("[^"\n]*"|\b(?:from|import|with|as|if|is|not|for|in|None|Robot|print)\b)/g);
-  return <code>{tokens.map((token, index) => {
-    const kind = token.startsWith('"') ? 'string' : /^(Robot|print)$/.test(token) ? 'function' : /^(from|import|with|as|if|is|not|for|in|None)$/.test(token) ? 'keyword' : '';
-    return kind ? <span key={index} className={`py-${kind}`}>{token}</span> : token;
-  })}</code>;
-}
-export function RobotCodeExample() {
-  return <div className="code-block"><pre tabIndex={0} aria-label="Python SDK example: read battery and follow a navigation operation"><PythonCode /></pre></div>;
-}
-
 const profiles = [
   { name: 'Mobile inspection profile', mapping: 'Front camera', compatible: true, motion: 'Navigation', camera: 'RGB frame' },
   { name: 'Workcell profile', mapping: 'Overhead camera', compatible: true, motion: 'Joint control', camera: 'RGB frame' },

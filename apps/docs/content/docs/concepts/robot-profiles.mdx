@@ -1,22 +1,55 @@
 ---
 title: Robot profiles
-description: How Agent-loaded profiles describe a robot and its exposed capabilities.
+description: Map existing robot interfaces to SDK capabilities.
 ---
 
 # Robot profiles
 
-Robot-specific setup is configured on the Agent. The SDK receives local metadata such as `robot.profile`, `robot.capabilities`, and the robot description during connection.
+The Agent loads a YAML profile for the robot. The profile describes the robot and names the ROS 2 interfaces the Agent uses for each capability. The Python application can inspect the advertised capabilities through `robot.capabilities`.
 
-The Agent source loads a profile YAML file at startup. The profile and its ROS integration determine which resources, groups, sensors, actions, and other interfaces are exposed. The SDK does not infer morphology from a capability name.
+## Base101 camera
 
-```python
-from ringfour import Robot
+This excerpt from the [Base101 hardware profile](https://github.com/robocore-labs/base101/blob/1f1a4004ac7dfb2257b8ce7a6e40fa4a9a795ece/profiles/base101_hw.yaml) shows the ROS 2 color image and camera calibration topics:
 
-with Robot("ws://127.0.0.1:10101") as robot:
-    print(robot.profile.model)
-    print(robot.capabilities)
+```yaml
+cameras:
+  base:
+    rgb: /camera/color/image_raw
+    info: /camera/color/camera_info
 ```
 
-This connection and metadata read are documented in the SDK API reference. No named hardware profile in this workspace is published as a validated website integration.
+The Agent uses the configured topics and exposes the camera under the name `base`. After connecting, the application can read the latest color frame:
 
-> **Documentation stub:** profile authoring schema and complete profile examples need a source-reviewed, distributable sample.
+```python
+camera = robot.cameras["base"]
+frame = camera.get_frame()
+image = frame.image
+```
+
+Topic names, coordinate frames, and driver configuration belong to the integration. Another profile can support the same application when it supplies the named camera and the behavior the application expects. See [Read a camera frame](/docs/getting-started/first-application#read-a-camera-frame) for a complete script.
+
+## More profile mappings
+
+| Robot | Profile entry | What Python reads |
+| --- | --- | --- |
+| Base101 | `slam.backend` selects SLAM Toolbox, and `slam.map_dir` sets where maps are saved. | `robot.get_map()` reads the occupancy grid. `robot.get_pose()` reads the robot’s pose in the map frame by default. |
+| Base101 | `mobility.odom_topic` names the odometry topic. `mobility.cmd_vel` is the separate command interface. | `robot.get_velocity()` reads measured linear and angular velocity from odometry. |
+| MOD101 | `joint_states` names the feedback topic. `groups.arm` describes the arm and its controllers. | `robot.arms["arm"].get_joint_positions()` reads measured positions by joint name. |
+
+The examples use the [Base101 hardware profile](https://github.com/robocore-labs/base101/blob/1f1a4004ac7dfb2257b8ce7a6e40fa4a9a795ece/profiles/base101_hw.yaml) and the [MOD101 hardware harness profile](https://github.com/robocore-labs/mod101/blob/c81745ea6959db6e46342643e1943c9907e1dfbd/profiles/mod101_harness_hw.yaml).
+
+## Solve inverse kinematics for an arm
+
+Install the SDK’s optional kinematics dependencies from its checkout with `uv pip install -e '.[kinematics]'`. Pass a `Pose` in the robot model’s root frame as `target_pose`.
+
+```python
+from ringfour import kinematics as kin
+
+arm = robot.arms["arm"]
+positions = arm.get_joint_positions()
+
+# target_pose is a Pose in the robot model's root frame.
+solution = kin.ik(arm, target_pose)
+```
+
+The SDK uses the arm’s configured `tip` and `dof_mask`. For MOD101, the tip is `wrist_flange` and the mask leaves the rotation around the z axis unconstrained. The solver returns a named joint configuration or raises `Unreachable` if it cannot produce a valid solution. It sends no motion command. See the [SDK API reference](https://github.com/ringfour/ringfour-sdk/blob/main/docs/api-reference.md#joint-configurations-and-control).

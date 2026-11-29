@@ -6,6 +6,6 @@ export function StudioWorkflow() {
       <li><h3>Keep people involved.</h3><p>Give operators a place in application workflows.</p></li>
       <li><h3>Understand the run.</h3><p>Bring execution history and recorded decisions together.</p></li>
     </ol>
-    <p className="home-studio-development">Ringfour Studio · In development</p>
+    <p className="home-studio-development">Ringfour Studio</p>
   </figure>;
 }

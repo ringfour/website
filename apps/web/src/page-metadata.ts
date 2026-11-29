@@ -1,14 +1,14 @@
 import { robotPageMetadata } from "./robot-catalog";
 
-export const pageMetadata: Record<string, { title: string; description: string }> = {
+export const pageMetadata: Record<string, { title: string; description: string; image?: string }> = {
   ...robotPageMetadata,
   "/": {
     title: "Ringfour — Build Apps for Robots",
     description:
-      "Build robot applications with Python, connect your robotics stack, and run applications with Ringfour.",
+      "Build robot apps in Python with the open-source Ringfour SDK. Share Apps, run them on compatible robots, and see what happened in Ringfour Studio.",
   },
   "/sdk": {
-    title: "Ringfour SDK — Build Robot Apps in Python",
+    title: "from ringfour import Robot",
     description:
       "Develop robot applications in Python with the open-source Ringfour SDK and Agent.",
   },

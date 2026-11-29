@@ -18,4 +18,26 @@ with Robot("ws://127.0.0.1:10101") as robot:
 
 The context manager closes the client connection. It does not start or stop the Agent process.
 
-> **Documentation stub:** document Agent boot, reconnect, process supervision, and mission lifecycle after verifying the supported production deployment path.
+## Guard a navigation operation
+
+Use a commissioned navigation integration with motion permission, a reviewed saved place named `inspection`, and a battery level signal that supplies fresh, timestamped feedback. Opening the guard checks the current reading. Keep the operation inside the guard’s scope so it remains active throughout the drive.
+
+```python
+from ringfour import Robot
+
+with Robot() as robot:
+    goal = robot.places.get("inspection")
+    battery = robot.signals.battery.level
+    with robot.guard(battery.below(10., max_age=1.)):
+        with robot.start_navigation(goal) as op:
+            for update in op.updates():
+                print(update.state)
+            result = op.result()
+            print(result.stop)
+```
+
+The Agent checks motion ownership, active inhibits, and the operator e-stop before admitting motion. Here a battery level below ten percent, or loss of a valid reading within the one-second freshness budget, trips the guard. A trip latches the inhibit and starts stopping active work.
+
+The operation handle publishes progress. A successful navigation result contains a measured final pose and a stop report. Failure and cancellation raise typed errors. Leaving the operation scope with unfinished work requests cancellation and waits for bounded cleanup. The Agent also stops and drains work owned by a disconnected client. If cleanup is unverified, motion stays inhibited.
+
+Resetting a guard requires fresh acceptable feedback. A new operation is needed to move again. The Agent handles robot-side stopping while the App daemon manages the deployed container. Review stop tolerances and feedback on each hardware integration. [SDK guards and operation contracts](https://github.com/ringfour/ringfour-sdk/blob/main/docs/api-reference.md#persistent-guards-and-observational-watches)

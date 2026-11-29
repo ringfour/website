@@ -303,7 +303,8 @@
   color: var(--rf-bone);
   background-color: #191919;
 }
-.progression-hero::before {
+.progression-hero::before,
+.sdk-hero::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -479,3 +480,21 @@
 .progression-backdrop { padding: 0; background: var(--rf-graphite); }
 .progression-backdrop img { border: 0; border-radius: 0; }
 .progression-hero { background-color: var(--rf-graphite); }
+
+.progression-intro .hero-apps-line {
+  display: block;
+  margin-top: .22em;
+  color: var(--rf-bone);
+  font-size: .72em;
+  font-weight: 500;
+}
+.hero-verb {
+  display: inline-grid;
+  color: var(--rf-orange);
+  font-size: 1.4em;
+  font-weight: 700;
+  line-height: .95;
+}
+.hero-verb > span { grid-area: 1 / 1; text-align: left; }
+.hero-verb-space { visibility: hidden; }
+.hero-verb-current { animation: wording-in 220ms ease-out; }

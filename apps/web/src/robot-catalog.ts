@@ -1,60 +1,83 @@
+export type RobotGalleryImage = {
+  src: string;
+  alt: string;
+  position?: string;
+  credit: string;
+  source: string;
+  license: string;
+};
+
 export const robotCatalog = [
   {
-    slug: 'xlerobot', name: 'XLeRobot', number: '01', kind: 'Dual-arm mobile robot',
+    slug: 'xlerobot', name: 'XLeRobot', kind: 'Dual-arm mobile robot',
+    teaserImage: { src: '/robots/xlerobot-single.png', alt: 'XLeRobot in its simulated environment' },
+    gallery: [
+      {
+        src: '/robots/xlerobot-single.png',
+        alt: 'XLeRobot on a tiled floor in the MuJoCo simulator',
+        credit: 'XLeRobotROS workspace and XLeRobot contributors',
+        source: 'https://github.com/cristidragomir97/XLeRobotROS/blob/main/docs/media/full-robot.png',
+        license: 'https://github.com/cristidragomir97/XLeRobotROS/blob/main/LICENSE',
+      },
+    ] satisfies RobotGalleryImage[],
     image: '/robots/xlerobot-gallery.png', imageAlt: 'XLeRobot with two arms mounted above a wheeled cart', imagePosition: 'right center',
-    summary: 'Two arms. A mobile base. Room to experiment.',
+    summary: 'Use two arms and a mobile base to develop mobile manipulation Apps in simulation.',
     overview: 'An open-source mobile manipulation platform from Victor Wang and the XLeRobot community. It brings two arms and a mobile base together in one approachable robot.',
     status: 'Simulation tested', statusKind: 'simulation',
-    integration: 'Ringfour execution lifecycle acceptance is recorded for the XLeRobot simulator. Physical hardware commissioning is a separate step.',
-    evidence: 'The Ringfour testing workspace records simulator acceptance on 7 November 2026. That evidence covers software execution lifecycle checks; it does not establish physical robot acceptance or every capability on every configuration.',
-    facts: [['Form', 'Dual-arm mobile platform'], ['Project', 'XLeRobot community'], ['Ringfour environment', 'Simulator'], ['Hardware validation', 'Not established here']],
-    sections: [
-      ['Application development', 'Explore application logic against the simulated robot before moving to a physical setup.'],
-      ['ROS 2 integration', 'The XLeRobotROS workspace provides the ROS 2 simulation environment used by the integration.'],
-      ['Before using hardware', 'Confirm the exact profile, controller mappings, permissions, and deployment-specific checks for your machine.'],
+    profileCapabilities: [
+      { name: 'Cameras', icon: 'camera', use: 'Read RGB and depth frames from simulated camera streams.', requirement: 'Apps that need depth require an RGB-D stream from the standard simulator configuration.' },
+      { name: 'Groups', icon: 'blocks', use: 'Read joint state and submit joint trajectories for the left arm, right arm, or head.', requirement: 'Use the matching joint group and controller. Strict motion requires a configured stop policy.' },
+      { name: 'Mobility', icon: 'route', use: 'Read base pose and velocity from wheel odometry and command the simulated base through the configured control interface.', requirement: 'Base commands require the standard simulator’s mobility controller and motion permissions.' },
     ],
+    integration: [
+      ['Configuration and environment', 'XLeRobotROS standard model with two six-joint arm groups (including the jaws) and a two-joint head, running in MuJoCo with ROS 2 Jazzy. Acceptance was recorded on 7 November 2026.'],
+      ['Test coverage', 'App execution lifecycle checks covered command and result reconciliation, retained terminal state, and restart recovery.'],
+      ['Physical hardware', 'Physical XLeRobot validation remains pending.'],
+    ],
+    facts: [['Form', 'Dual-arm mobile platform'], ['Project', 'XLeRobot community'], ['Ringfour environment', 'Simulator'], ['Hardware validation', 'Pending']],
     project: 'https://github.com/Vector-Wangel/XLeRobot',
     integrationSource: 'https://github.com/cristidragomir97/XLeRobotROS',
+    setupGuide: 'https://github.com/cristidragomir97/XLeRobotROS#run',
     photoCredit: 'Victor Wang and XLeRobot contributors',
     photoSource: 'https://github.com/Vector-Wangel/XLeRobot/blob/main/README.md',
     license: 'https://github.com/Vector-Wangel/XLeRobot/blob/main/LICENSE',
   },
   {
-    slug: 'so-101', name: 'SO-101', number: '02', kind: 'Desktop robot arm',
+    slug: 'so-101', name: 'SO-101', kind: 'Desktop robot arm',
     image: '/robots/so101-gallery.webp', imageAlt: 'SO-101 follower arm with its gripper open on a workbench', imagePosition: 'center',
-    summary: 'A small arm for hands-on robot learning.',
+    summary: 'Use a compact desktop arm to explore manipulation and collect robot learning demonstrations.',
     overview: 'The Robot Studio’s open-source desktop arm, used in the LeRobot ecosystem for teleoperation and robot learning. A compact starting point for manipulation experiments.',
     status: 'Validation pending', statusKind: 'pending',
-    integration: 'SO-101 is included in this gallery, but a standalone Ringfour profile and validation record have not been verified in the available workspace.',
-    evidence: 'Related SO-101-derived hardware exists in the local robotics workspace. A derived arm is not evidence that an unmodified SO-101 works with the same profile. No ready-to-run Ringfour setup is published here.',
-    facts: [['Form', 'Fixed-base arm and gripper'], ['Project', 'The Robot Studio'], ['Ecosystem', 'LeRobot'], ['Ringfour validation', 'Pending']],
-    sections: [
-      ['Bench-scale manipulation', 'A compact arm for exploring object manipulation and collecting demonstrations.'],
-      ['Keep the hardware contract explicit', 'A Ringfour integration needs mappings for the exact joints, gripper, sensors, and controllers in your setup.'],
-      ['What is still needed', 'A reviewed robot profile, reproducible setup instructions, and a recorded validation run for this hardware.'],
+    profileCapabilities: [],
+    integration: [
+      ['Environment tested', 'No standalone Ringfour test environment documented.'],
+      ['Test coverage', 'A standalone Ringfour profile and validation run are still needed for SO-101.'],
+      ['Physical hardware', 'Physical validation remains pending.'],
     ],
+    facts: [['Form', 'Fixed-base arm and gripper'], ['Project', 'The Robot Studio'], ['Ecosystem', 'LeRobot'], ['Ringfour validation', 'Pending']],
     project: 'https://github.com/TheRobotStudio/SO-ARM100',
-    integrationSource: 'https://huggingface.co/docs/lerobot/so101',
+    hardwareGuide: 'https://huggingface.co/docs/lerobot/so101',
+    integrationSource: null,
     photoCredit: 'The Robot Studio and SO-ARM100 contributors',
     photoSource: 'https://github.com/TheRobotStudio/SO-ARM100/blob/main/media/SO101_Follower.webp',
     license: 'https://github.com/TheRobotStudio/SO-ARM100/blob/main/LICENSE',
   },
   {
-    slug: 'lekiwi', name: 'LeKiwi', number: '03', kind: 'Mobile manipulator',
+    slug: 'lekiwi', name: 'LeKiwi', kind: 'Mobile manipulator',
     image: '/robots/lekiwi-gallery.jpg', imageAlt: 'LeKiwi robot with an arm mounted on a three-wheel mobile base', imagePosition: 'center',
-    summary: 'Take manipulation beyond the workbench.',
+    summary: 'Use an arm on an omnidirectional base to explore manipulation beyond the workbench.',
     overview: 'An open-source mobile manipulator from SIGRobotics at the University of Illinois. LeKiwi combines an arm with a compact omnidirectional base and is part of the LeRobot ecosystem.',
     status: 'Validation pending', statusKind: 'pending',
-    integration: 'Related LeKiwi ROS 2 packages are present in the robotics workspace. A standalone LeKiwi Ringfour profile and acceptance run have not been verified.',
-    evidence: 'The XLeRobot simulation stack builds on LeKiwi ROS 2 work. That relationship does not establish Ringfour compatibility for a standalone LeKiwi. Integration instructions will need validation against the actual robot configuration.',
-    facts: [['Form', 'Arm on a mobile base'], ['Project', 'SIGRobotics UIUC'], ['Ecosystem', 'LeRobot'], ['Ringfour validation', 'Pending']],
-    sections: [
-      ['Mobile manipulation', 'Combine an arm and a moving base for experiments that reach beyond a fixed workspace.'],
-      ['Separate capability contracts', 'Base movement, arm control, and cameras each need explicit mappings; a mobile base alone does not imply autonomous navigation.'],
-      ['What is still needed', 'A dedicated profile, confirmed capability mappings, and reproducible simulation or hardware acceptance evidence.'],
+    profileCapabilities: [],
+    integration: [
+      ['Environment tested', 'No standalone Ringfour test environment documented.'],
+      ['Test coverage', 'The XLeRobot simulator builds on LeKiwi ROS 2 work. A standalone LeKiwi profile and validation run are still needed.'],
+      ['Physical hardware', 'Physical validation remains pending.'],
     ],
+    facts: [['Form', 'Arm on a mobile base'], ['Project', 'SIGRobotics UIUC'], ['Ecosystem', 'LeRobot'], ['Ringfour validation', 'Pending']],
     project: 'https://github.com/SIGRobotics-UIUC/LeKiwi',
-    integrationSource: 'https://huggingface.co/docs/lerobot/lekiwi',
+    hardwareGuide: 'https://huggingface.co/docs/lerobot/lekiwi',
+    integrationSource: null,
     photoCredit: 'SIGRobotics UIUC and LeKiwi contributors',
     photoSource: 'https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/media/lekiwi_real.jpg',
     license: 'https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/LICENSE.txt',

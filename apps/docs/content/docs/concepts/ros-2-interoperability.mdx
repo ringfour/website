@@ -9,4 +9,12 @@ The Ringfour Agent is the ROS 2 bridge; ROS installation is not required in the 
 
 Keep existing drivers and controllers where they are already part of the robotics system. The exact ROS distribution, topics, controller configuration, and launch process depend on the robot integration.
 
-> **Documentation stub:** publish a verified profile-specific example with ROS prerequisites, remappings, launch steps, and expected Agent logs.
+## Run locally
+
+Run the Python application as its own process on your workstation or on the robot. The SDK connects to a running Agent over WebSocket or a local Unix socket. The Agent needs access to the robot’s ROS 2 graph and loads a profile that maps capabilities to topics, services, or actions. For example, Base101’s profile maps its named `base` camera to a ROS 2 image topic that the Agent subscribes to. See [Running locally](/docs/getting-started/running-locally) for a connection example.
+
+The Agent checks access, tracks robot operations, and reports results or failures to the SDK. When a client owning active motion disconnects, the Agent handles cancellation and cleanup according to the deployment’s stop policy. Verification depends on the configured feedback and profile.
+
+## Deploy through the Platform
+
+The robot daemon receives deployment and execution requests from the Platform. Runner prepares the Python environment, starts the application process, captures output and exit status, and handles process stop requests. The SDK inside that process still connects to the Agent for robot operations. Studio is the interface for coordinating deployments and runs.

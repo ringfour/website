@@ -1,10 +1,63 @@
 ---
-title: Integrating AI models
-description: Guide status for connecting AI and learned models to robot applications.
+title: Build a vision application
+description: Use robot camera frames for object detection and visual questions.
 ---
 
-# Integrating AI models
+# Build a vision application
 
-**Status: documentation stub.** The application can combine conventional logic with external model tools in principle, but this workspace does not include a verified model integration tutorial or a supported VLA interface.
+Use the same RGB camera interface to locate objects with YOLO or ask a vision-language model about a scene. Both examples read a single frame.
 
-Document a concrete integration only after verifying its package versions, data flow, capability requirements, checks, interruption path, and failure behavior against a tested example. Ringfour does not certify model behavior or make a VLA safe.
+## Set up object detection
+
+1. Follow [Installing the SDK](/docs/getting-started/installation) and [Running locally](/docs/getting-started/running-locally). Start a reachable Agent with a profile that provides a camera named `base`, or change that name in the script. The default SDK connection tries a local Unix socket and then localhost TCP. Pass your Agent URL as the first argument to `Robot` for a different endpoint.
+2. Install Ultralytics in the same Python environment with `python -m pip install 'ultralytics>=8.3,<9'`. Follow the [Ultralytics installation guide](https://docs.ultralytics.com/quickstart/) if your system needs a specific PyTorch build.
+3. Make the [YOLO11 detection weights](https://docs.ultralytics.com/models/yolo11/) available as `yolo11n.pt`. Ultralytics can download them on first use, or you can place the file beside the script for offline inference.
+
+## Read and detect
+
+Save this as `vision.py` and run `python vision.py` with your Agent running:
+
+```python
+from ringfour import Robot
+from ultralytics import YOLO
+
+model = YOLO("yolo11n.pt")
+with Robot(transport="net") as robot:
+    frame = robot.cameras["base"].get_frame()
+
+bgr = frame.image[:, :, ::-1].copy()
+result = model.predict(bgr, verbose=False)[0]
+for box in result.boxes:
+    label = result.names[int(box.cls.item())]
+    print(label, box.xyxy[0].tolist())
+```
+
+The SDK returns an RGB NumPy array of shape `(height, width, 3)` and dtype `uint8`. [Ultralytics expects BGR for NumPy input](https://docs.ultralytics.com/modes/predict/#inference-sources). The slice reverses the channels and the copy makes them contiguous. `result.boxes` contains the model detections for that frame.
+
+## Ask about a frame
+
+Start a local Ollama server (version 0.6 or later), download the vision-capable Gemma model with `ollama pull gemma3:4b`, and install the Python client and Pillow in the SDK environment with `python -m pip install ollama pillow`. Connect to an Agent with a camera named `base`. This example uses the Ollama client’s default local endpoint. [Gemma 3 model setup](https://ollama.com/library/gemma3:4b)
+
+Save the script as `ask_camera.py` and run `python ask_camera.py`. Pillow encodes the RGB array as JPEG bytes. The model receives that still image and the question together. [Ollama vision API](https://docs.ollama.com/capabilities/vision)
+
+```python
+from io import BytesIO
+
+from ollama import chat
+from PIL import Image
+from ringfour import Robot
+
+with Robot(transport="net") as robot:
+    camera = robot.cameras["base"]
+    frame = camera.get_frame()
+
+photo = BytesIO()
+Image.fromarray(frame.image).save(photo, "JPEG")
+
+reply = chat(model="gemma3:4b", messages=[{
+    "role": "user",
+    "content": "Which tools are on the workbench?",
+    "images": [photo.getvalue()],
+}])
+print(reply.message.content)
+```

@@ -3,20 +3,67 @@ import { filterRobots, getRobotType, robotTypeFilters } from './robot-filter';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { robotDetails } from './robot-details';
 import { RobotDetailTables, RobotFactsTable } from './robot-detail-tables';
-import { robotCatalog } from './robot-catalog';
+import { robotCatalog, type RobotGalleryImage } from './robot-catalog';
 
 type CatalogRobot = (typeof robotCatalog)[number];
-function RobotCard({ robot }: { robot: CatalogRobot }) {
-  return <article className={`robot-gallery-card robot-gallery-card-${robot.slug}`}>
-    <Link className="robot-gallery-image" to={`/robots/${robot.slug}`} aria-label={`Explore ${robot.name}`}>
-      <img src={robot.image} alt={robot.imageAlt} style={{ objectPosition: robot.imagePosition }} loading="lazy" />
-    </Link>
-    <div className="robot-gallery-card-copy">
-      <span className="robot-gallery-kind">{robot.kind}</span>
-      <h2><Link to={`/robots/${robot.slug}`}>{robot.name}</Link></h2>
-      <p>{robot.summary}</p>
-      <div className="robot-gallery-card-bottom"><span className={`robot-status robot-status-${robot.statusKind}`}>{robot.status}</span><Link to={`/robots/${robot.slug}`}>View robot</Link></div>
+function RobotStatus({ robot }: { robot: CatalogRobot }) {
+  return <span className={`robot-status robot-status-${robot.statusKind}`}>{robot.status}</span>;
+}
+
+function RobotPhoto({ robot, teaser = false }: { robot: CatalogRobot; teaser?: boolean }) {
+  const image = teaser && 'teaserImage' in robot
+    ? robot.teaserImage
+    : { src: robot.image, alt: robot.imageAlt, position: robot.imagePosition };
+  return <div className="robot-gallery-image">
+    <img src={image.src} alt={image.alt} style={{ objectPosition: 'position' in image ? image.position : undefined }}
+      loading="lazy" />
+  </div>;
+}
+
+export function HomeRobots() {
+  const robot = robotCatalog[0];
+  return <section className="profiles dark" aria-labelledby="home-profiles-title">
+    <div className="wrap">
+      <h2 id="home-profiles-title">Different robots. One approach.</h2>
+      <div className="home-robot-grid">
+        <article className="robot-gallery-card home-robot-card">
+          <RobotPhoto robot={robot} teaser />
+          <div className="robot-gallery-card-copy">
+            <h3>{robot.name}</h3>
+            <div className="robot-identity-meta"><RobotStatus robot={robot} /></div>
+            <p>Two arms and a mobile base. Try the Ringfour integration in simulation.</p>
+            <Link className="button button-orange" to={`/robots/${robot.slug}`}>View XLeRobot</Link>
+          </div>
+        </article>
+        <article className="robot-gallery-card home-robot-card">
+          <div className="robot-gallery-image">
+            <img src="/robots/unclesam.png" alt="" loading="lazy" />
+          </div>
+          <div className="robot-gallery-card-copy">
+            <h3>Your robot</h3>
+            <p>Give your existing robot a Ringfour profile. Apps can use the capabilities your profile exposes.</p>
+            <Link className="button button-orange" to="/sdk#profiles">Integrate your robot</Link>
+          </div>
+        </article>
+      </div>
+      <Link className="home-robots-more" to="/robots">Explore all robots</Link>
     </div>
+  </section>;
+}
+
+function RobotCard({ robot }: { robot: CatalogRobot }) {
+  return <article className="robot-gallery-card">
+    <RobotPhoto robot={robot} />
+    <div className="robot-gallery-card-copy">
+      <h2>{robot.name}</h2>
+      <div className="robot-identity-meta"><span>{robot.kind}</span><RobotStatus robot={robot} /></div>
+      {robot.profileCapabilities.length > 0 && (
+        <ul className="robot-capability-tags" aria-label="Ringfour profile capabilities">
+          {robot.profileCapabilities.slice(0, 3).map(({ name }) => <li key={name}>{name}</li>)}
+        </ul>
+      )}
+    </div>
+    <Link className="button button-orange robot-gallery-action" to={`/robots/${robot.slug}`} aria-label={`View robot: ${robot.name}`}>View robot</Link>
   </article>;
 }
 export function RobotGallery() {
@@ -34,9 +81,8 @@ export function RobotGallery() {
   }
   return <main className="robot-gallery-page">
     <header className="robot-gallery-intro wrap">
-      <span className="home-product-label">Ringfour / Robot gallery</span>
-      <h1>Different robots.<br /><span>One approach.</span></h1>
-      <p className="robot-gallery-description">Explore open-source robot arms and mobile platforms, the capabilities they offer, and where each Ringfour integration stands.</p>
+      <h1>Robots</h1>
+      <p className="robot-gallery-description">Find a robot, see what its Ringfour profile exposes, and check where the integration has been tested.</p>
     </header>
     <div className="wrap robot-gallery-filter-bar">
       <div className="robot-type-filters" role="group" aria-label="Filter by robot type">
@@ -50,24 +96,103 @@ export function RobotGallery() {
     <div className="wrap robot-gallery-build-wrap"><section className="robot-gallery-build"><h2>Your robot next?</h2><div><p>Expose its capabilities through a robot profile. Build applications against the interfaces it actually provides.</p><Link className="text-link" to="/sdk">Explore the SDK</Link><a className="text-link" href="https://docs.ringfour.eu/docs/guides/creating-a-robot-profile">Create a robot profile</a></div></section></div>
   </main>;
 }
+function RobotDetailHeader({ robot }: { robot: CatalogRobot }) {
+  const [selected, setSelected] = useState(0);
+  const images: RobotGalleryImage[] = [
+    {
+      src: robot.image,
+      alt: robot.imageAlt,
+      position: robot.imagePosition,
+      credit: robot.photoCredit,
+      source: robot.photoSource,
+      license: robot.license,
+    },
+    ...('gallery' in robot ? robot.gallery : []),
+  ];
+  const image = images[selected];
+
+  return <header className="robot-detail-hero">
+    <figure className="robot-detail-hero-media">
+      <img src={image.src} alt={image.alt} style={{ objectPosition: image.position }} fetchPriority={selected === 0 ? 'high' : undefined} />
+      <figcaption className="wrap robot-detail-hero-credit">
+        <a href={image.source}>{image.credit}</a> · <a href={image.license}>Apache 2.0</a>
+      </figcaption>
+    </figure>
+    <div className="wrap robot-detail-hero-content">
+      <Link className="robot-gallery-back" to="/robots">← Back to robots</Link>
+      <div className="robot-detail-hero-bottom">
+        <div className="robot-detail-heading">
+          <div>
+            <div className="robot-detail-name"><h1>{robot.name}</h1><RobotStatus robot={robot} /></div>
+            <div className="robot-identity-meta">{robot.kind}</div>
+            <p className="robot-detail-summary">{robot.summary}</p>
+          </div>
+          <a className="button button-orange robot-gallery-action" href={robot.integrationSource ?? robot.project}>
+            {robot.integrationSource ? 'View integration' : 'View project'}
+          </a>
+        </div>
+        {images.length > 1 && (
+          <div className="robot-hero-gallery" role="group" aria-label={`${robot.name} image gallery`}>
+            {images.map((item, index) => (
+              <button type="button" key={item.src} aria-label={`Show image ${index + 1}: ${item.alt}`}
+                aria-pressed={index === selected} onClick={() => setSelected(index)}>
+                <img src={item.src} alt="" loading="lazy" width="72" height="48" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </header>;
+}
+
 export function RobotDetail() {
   const { slug } = useParams();
   const robot = robotCatalog.find(entry => entry.slug === slug);
   if (!robot) return <main className="robot-gallery-page"><div className="wrap robot-gallery-intro"><h1>Robot not found.</h1><Link to="/robots">Back to the gallery</Link></div></main>;
   const details = robotDetails[robot.slug];
   return <main className="robot-detail-page">
-    <header className="wrap robot-detail-intro">
-      <Link className="robot-gallery-back" to="/robots">All robots</Link>
-      <div className="robot-detail-heading"><div><span className="robot-gallery-kind">{robot.kind}</span><h1>{robot.name}<span>.</span></h1></div><p>{robot.summary}</p></div>
-    </header>
-    <nav className="wrap robot-detail-jump" aria-label="On this robot page"><a href="#hardware">Hardware</a><a href="#capabilities">Capabilities</a><a href="#cost">Cost</a><a href="#buy">Where to buy</a><a href="#integration">Ringfour integration</a></nav>
-    <div className="wrap robot-detail-layout">
-      <figure className="robot-detail-photo"><img src={robot.image} alt={robot.imageAlt} style={{ objectPosition: robot.imagePosition }} fetchPriority="high" /><figcaption>Image: <a href={robot.photoSource}>{robot.photoCredit}</a> · <a href={robot.license}>Apache 2.0</a>. Hardware pictured is a project reference.</figcaption></figure>
-      <div className="robot-detail-overview"><span className={`robot-status robot-status-${robot.statusKind}`}>{robot.status}</span><h2>{robot.summary}</h2><p>{robot.overview}</p><RobotFactsTable caption="At a glance" rows={robot.facts} /><a className="text-link" href={robot.project}>Original robot project</a></div>
+    <RobotDetailHeader key={robot.slug} robot={robot} />
+    <div className="wrap robot-detail-intro">
+      <dl className="robot-detail-facts">
+        {robot.facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </div>
+    <nav className="wrap robot-detail-jump" aria-label="On this robot page">
+      <a href="#capabilities">Ringfour capabilities</a><a href="#integration">Integration and setup</a><a href="#hardware">Hardware</a><a href="#cost">Cost</a><a href="#buy">Where to buy</a>
+    </nav>
+    <div className="wrap robot-detail-core">
+      <section id="capabilities" className="robot-data-panel">
+        <h2>Ringfour capabilities</h2>
+        {robot.profileCapabilities.length ? (
+          <dl className="robot-profile-capabilities">
+            {robot.profileCapabilities.map(({ name, icon, use, requirement }) => (
+              <div key={name}>
+                <dt><img src={`/images/${icon}.svg`} alt="" width="20" height="20" />{name}</dt>
+                <dd><p>{use}</p><p className="robot-capability-requirement">{requirement}</p></dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <p>No published standalone Ringfour profile is listed for {robot.name}. See Hardware for the upstream features.</p>
+        )}
+      </section>
+      <section id="integration" className="robot-data-panel">
+        <RobotFactsTable caption="Integration and setup" rows={robot.integration} />
+        {'setupGuide' in robot && <p className="robot-setup-links">
+          <a href={robot.setupGuide}>Simulator setup instructions</a>
+          <a href={robot.integrationSource}>Integration source</a>
+        </p>}
+      </section>
     </div>
     <RobotDetailTables details={details} />
-    <section id="integration" className="robot-detail-integration"><div className="wrap robot-detail-integration-grid"><div><span className="home-product-label">With Ringfour</span><h2>{robot.statusKind === 'simulation' ? 'From simulation to application.' : 'The integration path.'}</h2><p>{robot.integration}</p></div><div><h3>What is verified</h3><p>{robot.evidence}</p><a className="text-link" href={robot.integrationSource}>{robot.statusKind === 'simulation' ? 'Explore the ROS 2 workspace' : 'Explore the hardware guide'}</a></div></div></section>
-    <section className="wrap robot-detail-sections" aria-label="Robot details">{robot.sections.map(([title, body]) => <article key={title}><h2>{title}</h2><p>{body}</p></article>)}</section>
+    <div className="wrap robot-detail-core">
+      <section className="robot-data-panel">
+        <h2>Project links</h2>
+        <p>{robot.overview}</p>
+        <p><a href={robot.project}>Original robot project</a>{'hardwareGuide' in robot && <> · <a href={robot.hardwareGuide}>Upstream hardware guide</a></>}</p>
+      </section>
+    </div>
     <nav className="wrap robot-detail-more" aria-label="More robots"><h2>Keep exploring.</h2><div>{robotCatalog.filter(entry => entry.slug !== slug).map(entry => <Link key={entry.slug} to={`/robots/${entry.slug}`}><img src={entry.image} alt="" loading="lazy" style={{ objectPosition: entry.imagePosition }} /><span>{entry.name}</span></Link>)}</div></nav>
   </main>;
 }

@@ -1,10 +1,44 @@
 ---
-title: CLI reference
-description: CLI documentation status and source location.
+title: Platform CLI
+description: Author, publish, install and operate immutable Apps.
 ---
 
-# CLI reference
+# Platform CLI
 
-**Status: documentation stub.** The CLI source is available in the platform repository, including mission packaging and development sync. The matching release, installation command, and stable invocation sequence for running a mission were not confirmed.
+The CLI lives in the Ringfour Platform repository. From that checkout, run it with uv:
 
-Consult the CLI help and source matching your installed platform version. Do not copy commands from the source tree into a production workflow without confirming the release contract.
+```sh
+uv run --project apps/cli ringfour-cli login
+uv run --project apps/cli ringfour-cli whoami
+uv run --project apps/cli ringfour-cli org list
+uv run --project apps/cli ringfour-cli org select ORGANIZATION_UUID
+uv run --project apps/cli ringfour-cli robot list
+```
+
+Each Unix user keeps their own authentication/configuration. Follow the Platform repository's Auth0 and credential-store setup instructions.
+
+## Author and publish
+
+```sh
+uv run --project apps/cli ringfour-cli app init /tmp/robot-check   --app-key robot-check --repository REGISTRY/ORGANIZATION/robot-check
+uv run --project apps/cli ringfour-cli app validate /tmp/robot-check --json
+uv run --project apps/cli ringfour-cli app build /tmp/robot-check --json
+uv run --project apps/cli ringfour-cli app publish /tmp/robot-check --json
+```
+
+Use an operator-approved registry repository. The local development stack provides 127.0.0.1:5000; production registry policy is configured by the operator. Publication records immutable image digests and release metadata.
+
+## Install and operate
+
+```sh
+uv run --project apps/cli ringfour-cli app import REVISION_UUID --json
+uv run --project apps/cli ringfour-cli app install REVISION_UUID --robot ROBOT_UUID --json
+uv run --project apps/cli ringfour-cli app operation OPERATION_UUID --wait
+uv run --project apps/cli ringfour-cli app start INSTALLATION_UUID --json
+uv run --project apps/cli ringfour-cli app logs RUN_UUID --follow
+uv run --project apps/cli ringfour-cli app stop INSTALLATION_UUID --run RUN_UUID --json
+```
+
+Installation prepares an App without starting it. Save the returned operation/run IDs. Use app configure/update/rollback/settings for supported binding and settings changes, app artifacts/artifact for files, app interaction/respond for decisions and app logbook for history. Nested --help documents exact arguments.
+
+The mission, dev, script execution and legacy artifact commands, including folder-first push, were retired in AP-14/AP-15.

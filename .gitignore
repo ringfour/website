@@ -4,3 +4,11 @@ node_modules
 dist
 .turbo
 .source
+
+# Generated from images/ by the web build.
+/apps/web/public/images/camera-bot.png
+/apps/web/public/images/camera-bot-[0-9]*.png
+/apps/web/public/images/inspection.png
+/apps/web/public/images/inspection-[0-9]*.png
+/apps/web/public/images/patrol.png
+/apps/web/public/images/patrol-[0-9]*.png

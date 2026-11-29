@@ -1555,14 +1555,9 @@ p {
 /* Navigation sits directly on the page canvas. */
 .home-hero { padding-top: clamp(120px, 10vw, 160px); }
 .product-page .page-hero { padding-top: 150px; }
-.site-header:has(.nav a.active[href="/sdk"]) { color: var(--rf-graphite); }
-.site-header:has(.nav a.active[href="/sdk"]) .nav a { color: #424047; }
-.site-header:has(.nav a.active[href="/sdk"]) .nav .nav-cta { border-left-color: #0002; }
 @media (max-width: 640px) {
   .home-hero { padding-top: 104px; }
   .product-page .page-hero { padding-top: 104px; }
-  .site-header:has(.nav a.active[href="/sdk"]) .menu-toggle { color: #111; }
-  .site-header:has(.nav a.active[href="/sdk"]) .nav a { color: #eee; }
 }
 
 /* Alternate the homepage's editorial sections across the page. */
@@ -2197,9 +2192,6 @@ p {
 }
 .home-page .profiles {
   padding-block: clamp(56px, 5vw, 80px);
-}
-.home-page .profiles .wrap {
-  padding-inline: clamp(28px, 5vw, 80px);
 }
 
 .audience-list { margin: 32px 0 0; }

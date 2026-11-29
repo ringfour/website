@@ -9,17 +9,12 @@ export function RobotFactsTable({ caption, rows }: { caption: string; rows: read
 }
 export function RobotDetailTables({ details }: { details: RobotDetails }) {
   return <div className="wrap robot-detail-core">
-    <div className="robot-detail-table-grid">
-      <section id="hardware" className="robot-data-panel">
-        <RobotFactsTable caption="What it has" rows={details.hardware} />
-        <SourceNote source={details.hardwareSource} reviewed={details.reviewed} />
-      </section>
-      <section id="capabilities" className="robot-data-panel">
-        <RobotFactsTable caption="What it can do" rows={details.capabilities} />
-        <p className="robot-table-note">Hardware and upstream software capabilities. Ringfour integration status is listed separately below.</p>
-        <SourceNote source={details.capabilitySource} reviewed={details.reviewed} />
-      </section>
-    </div>
+    <section id="hardware" className="robot-data-panel">
+      <RobotFactsTable caption="Hardware" rows={details.hardware} />
+      <SourceNote source={details.hardwareSource} reviewed={details.reviewed} />
+      <RobotFactsTable caption="Upstream features" rows={details.upstreamFeatures} />
+      <SourceNote source={details.upstreamSource} reviewed={details.reviewed} />
+    </section>
     <section id="cost" className="robot-data-panel robot-cost-panel">
       <div className="robot-table-scroll" tabIndex={0} role="region" aria-label="Build cost estimates">
         <table className="robot-spec-table robot-cost-table">

@@ -1,35 +1,78 @@
 {
   "buildCommand": "cd ../.. && pnpm --filter @ringfour/web build",
   "outputDirectory": "dist",
-  "rewrites": [
+  "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
+  "routes": [
     {
-      "source": "/sdk",
-      "destination": "/sdk/index.html"
+      "handle": "filesystem"
     },
     {
-      "source": "/studio",
-      "destination": "/studio/index.html"
+      "src": "/sdk",
+      "dest": "/sdk/index.html"
     },
     {
-      "source": "/robots",
-      "destination": "/robots/index.html"
+      "src": "/studio",
+      "dest": "/studio/index.html"
     },
     {
-      "source": "/robots/xlerobot",
-      "destination": "/robots/xlerobot/index.html"
+      "src": "/robots",
+      "dest": "/robots/index.html"
     },
     {
-      "source": "/robots/so-101",
-      "destination": "/robots/so-101/index.html"
+      "src": "/robots/xlerobot",
+      "dest": "/robots/xlerobot/index.html"
     },
     {
-      "source": "/robots/lekiwi",
-      "destination": "/robots/lekiwi/index.html"
+      "src": "/robots/so-101",
+      "dest": "/robots/so-101/index.html"
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "src": "/robots/lekiwi",
+      "dest": "/robots/lekiwi/index.html"
+    },
+    {
+      "src": "/apps/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/#apps"
+      }
+    },
+    {
+      "src": "/apps/object-inventory/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/#apps"
+      }
+    },
+    {
+      "src": "/apps/camera-bot/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/#camera-bot"
+      }
+    },
+    {
+      "src": "/apps/inspection/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/#inspection"
+      }
+    },
+    {
+      "src": "/apps/patrol/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/#patrol"
+      }
+    },
+    {
+      "src": "/apps/.*",
+      "dest": "/404.html",
+      "status": 404
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
     }
-  ],
-  "installCommand": "cd ../.. && pnpm install --frozen-lockfile"
+  ]
 }

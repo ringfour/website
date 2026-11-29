@@ -7,8 +7,8 @@ export type RobotDetails = {
   reviewed: string;
   hardware: readonly (readonly [string, string])[];
   hardwareSource: Source;
-  capabilities: readonly (readonly [string, string])[];
-  capabilitySource: Source;
+  upstreamFeatures: readonly (readonly [string, string])[];
+  upstreamSource: Source;
   costs: { configuration: string; usd: string; eur: string; scope: string }[];
   costNote: string;
   costSource: Source;
@@ -31,13 +31,13 @@ export const robotDetails: Record<RobotSlug, RobotDetails> = {
       ['Power', 'External battery / power station, selected for the build'],
     ],
     hardwareSource: { label: 'Project and build variants', url: xleProject },
-    capabilities: [
+    upstreamFeatures: [
       ['Manipulation', 'Two-arm grasping and object-handling experiments'],
       ['Teleoperation', 'Keyboard, gamepad, and VR examples upstream'],
       ['Simulation', 'Published models and simulation examples'],
       ['Robot learning', 'Upstream learning tutorials; task performance depends on training and setup'],
     ],
-    capabilitySource: { label: 'XLeRobot documentation', url: 'https://xlerobot.readthedocs.io/en/latest/' },
+    upstreamSource: { label: 'XLeRobot documentation', url: 'https://xlerobot.readthedocs.io/en/latest/' },
     costs: [{ configuration: 'Basic DIY build', usd: '~$660', eur: '~€680', scope: 'Published laptop-based build with one RGB head camera; not a quote for every base variant.' }],
     costNote: 'Project estimate excludes 3D printing, tools, shipping, and taxes. Laptop supplied by the builder; upgrades add cost.',
     costSource: { label: 'Project bill of materials', url: 'https://github.com/Vector-Wangel/XLeRobot/blob/main/docs/en/source/hardware/getting_started/material.md' },
@@ -54,13 +54,13 @@ export const robotDetails: Record<RobotSlug, RobotDetails> = {
       ['Power', '5V or 12V follower setup; matching supply required'],
     ],
     hardwareSource: { label: 'SO-101 assembly guide', url: 'https://huggingface.co/docs/lerobot/so101' },
-    capabilities: [
+    upstreamFeatures: [
       ['Manipulation', 'Bench-scale grasping and placement experiments'],
       ['Teleoperation', 'Separate leader arm controls the follower'],
       ['Data collection', 'Record demonstrations with LeRobot and configured cameras'],
       ['Robot learning', 'Train and run task-specific policies with LeRobot'],
     ],
-    capabilitySource: { label: 'SO-101 project and LeRobot guides', url: soProject },
+    upstreamSource: { label: 'SO-101 project and LeRobot guides', url: soProject },
     costs: [{ configuration: 'DIY leader + follower', usd: '~$230', eur: '~€226', scope: 'Two-arm parts-list total, not the cost of one follower or an assembled kit.' }],
     costNote: 'Rounded project BOM totals. Budget separately for printed frames, cameras, computer, shipping, and taxes; kit contents vary.',
     costSource: { label: 'Two-arm bill of materials', url: `${soProject}#sourcing-parts` },
@@ -80,13 +80,13 @@ export const robotDetails: Record<RobotSlug, RobotDetails> = {
       ['Power', '5V, 12V, and wired build options'],
     ],
     hardwareSource: { label: 'LeKiwi hardware overview', url: kiwiProject },
-    capabilities: [
+    upstreamFeatures: [
       ['Manipulation', 'Arm control combined with base movement'],
       ['Teleoperation', 'Keyboard base control and leader-arm input'],
       ['Data collection', 'Record demonstrations through LeRobot'],
       ['Navigation', 'Omnidirectional driving; autonomous navigation requires a separate stack'],
     ],
-    capabilitySource: { label: 'LeKiwi operation guide', url: 'https://huggingface.co/docs/lerobot/lekiwi' },
+    upstreamSource: { label: 'LeKiwi operation guide', url: 'https://huggingface.co/docs/lerobot/lekiwi' },
     costs: [
       { configuration: '12V DIY build', usd: '~$482', eur: '~€546', scope: 'Project full-build parts estimate.' },
       { configuration: '5V DIY build', usd: '~$499', eur: '~€526', scope: 'Project full-build parts estimate.' },
