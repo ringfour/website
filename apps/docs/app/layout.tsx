@@ -7,18 +7,18 @@ import "fumadocs-ui/style.css";
 import "./globals.css";
 export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
-  metadataBase: new URL("https://docs.ringfour.eu"),
+  metadataBase: new URL("https://ringfour.eu"),
   title: {
     default: "Ringfour Documentation — Build Your First Robot App",
     template: "%s | Ringfour Docs",
   },
   description:
     "Build robot applications with the Ringfour SDK. Learn installation, profiles, capabilities, and the Python client.",
-  alternates: { canonical: "https://docs.ringfour.eu" },
+  alternates: { canonical: "https://ringfour.eu/docs" },
   openGraph: {
     title: "Ringfour Documentation",
     description: "Build your first robot application.",
-    url: "https://docs.ringfour.eu",
+    url: "https://ringfour.eu/docs",
     siteName: "Ringfour",
     type: "website",
   },
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
-        <RootProvider>{children}</RootProvider>
+        <RootProvider search={{ options: { type: "static", api: "/docs/search-index.json" } }}>{children}</RootProvider>
       </body>
     </html>
   );

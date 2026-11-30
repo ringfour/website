@@ -12,3 +12,9 @@ dist
 /apps/web/public/images/inspection-[0-9]*.png
 /apps/web/public/images/patrol.png
 /apps/web/public/images/patrol-[0-9]*.png
+
+# Imported by the Docs release sync.
+/apps/docs/content/docs/cli/
+/apps/docs/public/docs-assets/
+
+/apps/docs/out/

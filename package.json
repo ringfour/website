@@ -8,6 +8,7 @@
     "dev:docs": "pnpm --filter @ringfour/docs dev",
     "build": "pnpm --filter @ringfour/web build",
     "build:web": "pnpm --filter @ringfour/web build",
+    "build:vercel": "pnpm build:web && RINGFOUR_DOCS_EXPORT=1 pnpm build:docs && node apps/web/scripts/include-docs.mjs",
     "build:docs": "pnpm --filter @ringfour/docs build"
   }
 }

@@ -4,7 +4,7 @@ export default function Home() {
   const quick = source.getPage(["getting-started", "introduction"]);
   return (
     <>
-    <header className="docs-home-header"><Link className="docs-home-brand" href="https://ringfour.eu"><img src="/logo.svg" width="32" height="32" alt="" /><span>ringfour <small>/ Docs</small></span></Link><nav aria-label="Main navigation"><Link href="https://ringfour.eu/sdk">SDK</Link><Link href="https://ringfour.eu/studio">Studio</Link><Link href="https://ringfour.eu/robots">Robots</Link><Link href="/docs">Documentation</Link></nav></header>
+    <header className="docs-home-header"><Link className="docs-home-brand" href="https://ringfour.eu"><img src="/docs-logo.svg" width="32" height="32" alt="" /><span>ringfour <small>/ Docs</small></span></Link><nav aria-label="Main navigation"><Link href="https://ringfour.eu/sdk">SDK</Link><Link href="https://ringfour.eu/studio">Studio</Link><Link href="https://ringfour.eu/robots">Robots</Link><Link href="/docs">Documentation</Link></nav></header>
     <main className="docs-home">
       <span className="eyebrow">Ringfour documentation</span>
       <h1>

@@ -1,4 +1,5 @@
-import { notFound, redirect } from "next/navigation";
+import { createRelativeLink } from "fumadocs-ui/mdx";
+import { notFound } from "next/navigation";
 import {
   DocsBody,
   DocsPage,
@@ -13,8 +14,7 @@ export default async function Page({
   params: Promise<{ slug?: string[] }>;
 }) {
   const { slug = [] } = await params;
-  if (slug.length === 0) redirect("/docs/getting-started/introduction");
-  const page = source.getPage(slug);
+  const page = source.getPage(slug.length ? slug : ["getting-started", "introduction"]);
   if (!page) notFound();
   const MDX = page.data.body;
   return (
@@ -22,13 +22,13 @@ export default async function Page({
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody>
-        <MDX components={getMDXComponents()} />
+        <MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
       </DocsBody>
     </DocsPage>
   );
 }
 export function generateStaticParams() {
-  return source.generateParams();
+  return [{ slug: [] }, ...source.generateParams()];
 }
 export async function generateMetadata({
   params,
@@ -36,13 +36,13 @@ export async function generateMetadata({
   params: Promise<{ slug?: string[] }>;
 }) {
   const { slug = [] } = await params;
-  const page = source.getPage(slug);
+  const page = source.getPage(slug.length ? slug : ["getting-started", "introduction"]);
   if (!page) return {};
   return {
     title: page.data.title,
     description: page.data.description,
     alternates: {
-      canonical: `https://docs.ringfour.eu/docs/${slug.join("/")}`,
+      canonical: `https://ringfour.eu${page.url}`,
     },
   };
 }

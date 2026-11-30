@@ -4,7 +4,7 @@ export function baseOptions(): BaseLayoutProps {
     nav: {
       title: (
         <>
-          <img className="rf-doc-mark" src="/logo.svg" alt="" width="28" height="28" />
+          <img className="rf-doc-mark" src="/docs-logo.svg" alt="" width="28" height="28" />
           <span>Ringfour Docs</span>
         </>
       ),

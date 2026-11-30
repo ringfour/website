@@ -11,7 +11,7 @@ import { ProgressionHero } from "./ring-exploration";
 import { useEffect, useState } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 
-const DOCS = "https://docs.ringfour.eu/docs/getting-started/introduction";
+const DOCS = "/docs";
 const STUDIO = "https://studio.ringfour.eu/";
 const GITHUB = "https://github.com/ringfour";
 
@@ -300,7 +300,7 @@ function SdkCode({ source, language = "python" }: { source: string; language?: "
   })}</code>;
 }
 
-const sdkDocs = "https://docs.ringfour.eu/docs";
+const sdkDocs = "/docs";
 const sdkRepository = "https://github.com/ringfour/ringfour-sdk";
 const firstApp = `${sdkDocs}/getting-started/first-application#read-a-camera-frame`;
 

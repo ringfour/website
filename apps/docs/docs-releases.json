@@ -1,0 +1,8 @@
+{
+  "cli": {
+    "repository": "ringfour/ringfour-platform",
+    "releaseTag": "main-46523665416-2",
+    "asset": "ringfour-cli-docs.tar.gz",
+    "sha256": "b536170f1ce8709949048423d61ccec9d4e00c26af87bda33627d75130417221"
+  }
+}
