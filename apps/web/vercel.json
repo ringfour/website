@@ -1,5 +1,5 @@
 {
-  "buildCommand": "cd ../.. && pnpm build:vercel",
+  "buildCommand": "cd ../.. && pnpm build",
   "framework": "vite",
   "outputDirectory": "dist",
   "installCommand": "cd ../.. && pnpm install --frozen-lockfile",

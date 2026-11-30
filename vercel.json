@@ -1,0 +1,93 @@
+{
+  "buildCommand": "pnpm build",
+  "framework": "vite",
+  "outputDirectory": "apps/web/dist",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "routes": [
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/sdk",
+      "dest": "/sdk/index.html"
+    },
+    {
+      "src": "/studio",
+      "dest": "/studio/index.html"
+    },
+    {
+      "src": "/robots",
+      "dest": "/robots/index.html"
+    },
+    {
+      "src": "/robots/xlerobot",
+      "dest": "/robots/xlerobot/index.html"
+    },
+    {
+      "src": "/robots/(so-101|lekiwi)/?$",
+      "status": 307,
+      "headers": {
+        "Location": "/robots"
+      }
+    },
+    {
+      "src": "/apps/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/#apps"
+      }
+    },
+    {
+      "src": "/apps/object-inventory/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/#apps"
+      }
+    },
+    {
+      "src": "/apps/camera-bot/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/#camera-bot"
+      }
+    },
+    {
+      "src": "/apps/inspection/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/#inspection"
+      }
+    },
+    {
+      "src": "/apps/patrol/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/#patrol"
+      }
+    },
+    {
+      "src": "/apps/.*",
+      "dest": "/404.html",
+      "status": 404
+    },
+    {
+      "src": "/docs/reference/cli/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/docs/cli"
+      }
+    },
+    {
+      "src": "/docs/?$",
+      "dest": "/docs/index.html"
+    },
+    {
+      "src": "/docs/(.*?)/?$",
+      "dest": "/docs/$1/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+}

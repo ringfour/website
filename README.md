@@ -12,7 +12,7 @@ pnpm dev:web
 pnpm dev:docs
 ```
 
-The marketing app runs at Vite's local URL. Docs run at `http://localhost:3000`. Run the marketing build with `pnpm build` and the optional Docs build with `pnpm build:docs`.
+The marketing app runs at Vite's local URL. Docs run at `http://localhost:3000`. Run the combined site build with `pnpm build` or build the Docs app alone with `pnpm build:docs`.
 
 The Docs app downloads its CLI docs from the Platform release pinned in
 `apps/docs/docs-releases.json` before local development or a production build.
@@ -22,10 +22,10 @@ To update the CLI docs, update the release tag and SHA-256 from the release's
 
 ## Vercel
 
-Set the Vercel project root to `apps/web` and connect `ringfour.eu`.
-The Vercel build runs `pnpm build:vercel` from the workspace root. It builds the
-marketing site, exports the Docs app and its search index, and combines them in
-`apps/web/dist`. The marketing project serves the docs at `/docs`, including
+The Vercel project for `ringfour.eu` can use the repository root or
+`apps/web`. Both configs build the marketing site and export Docs into
+`apps/web/dist`. The output directory is `apps/web/dist` from the repository
+root and `dist` from `apps/web`. The same deployment serves `/docs` and
 `/docs/cli`. The separate Docs project stays paused.
 
 
