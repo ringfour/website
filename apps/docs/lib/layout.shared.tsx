@@ -1,20 +1,28 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
+
 export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
       title: (
-        <>
-          <img className="rf-doc-mark" src="/docs-logo.svg" alt="" width="28" height="28" />
+        <span className="rf-doc-brand">
+          <span className="rf-doc-mark" aria-hidden="true" />
           <span>Ringfour Docs</span>
-        </>
+        </span>
       ),
       url: "/docs",
     },
     links: [
-      { text: "SDK", url: "https://ringfour.eu/sdk" },
-      { text: "Studio", url: "https://ringfour.eu/studio" },
-      { text: "Robots", url: "https://ringfour.eu/robots" },
-      { text: "GitHub", url: "https://github.com/ringfour", external: true },
+      {
+        type: "custom",
+        children: (
+          <nav className="rf-doc-site-links" aria-label="Ringfour website">
+            <a href="/sdk">SDK</a>
+            <a href="/studio">Studio</a>
+            <a href="/robots">Robots</a>
+            <a href="https://github.com/ringfour">GitHub</a>
+          </nav>
+        ),
+      },
     ],
   };
 }

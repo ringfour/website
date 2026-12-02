@@ -14,7 +14,25 @@ export default async function Page({
   params: Promise<{ slug?: string[] }>;
 }) {
   const { slug = [] } = await params;
-  const page = source.getPage(slug.length ? slug : ["getting-started", "introduction"]);
+  if (!slug.length) {
+    return (
+      <DocsPage>
+        <DocsTitle>Ringfour documentation</DocsTitle>
+        <DocsDescription>Build Apps, connect robots, and run Apps in Studio.</DocsDescription>
+        <DocsBody>
+          <ul>
+            <li><a href="/docs/cli/">CLI</a> — sign in, build an App, and publish a release.</li>
+            <li><a href="/docs/sdk/">Python SDK</a> — connect to an Agent and use robot capabilities.</li>
+            <li><a href="/docs/agent/">Profiles</a> — map ROS 2 interfaces and validate the profile.</li>
+            {source.getPage(["meta"]) && (
+              <li><a href="/docs/meta/">Using Ringfour</a> — read the Concepts, Robots, and Studio guides.</li>
+            )}
+          </ul>
+        </DocsBody>
+      </DocsPage>
+    );
+  }
+  const page = source.getPage(slug);
   if (!page) notFound();
   const MDX = page.data.body;
   return (
@@ -36,7 +54,14 @@ export async function generateMetadata({
   params: Promise<{ slug?: string[] }>;
 }) {
   const { slug = [] } = await params;
-  const page = source.getPage(slug.length ? slug : ["getting-started", "introduction"]);
+  if (!slug.length) {
+    return {
+      title: "Ringfour documentation",
+      description: "Build Apps, connect robots, and run Apps in Studio.",
+      alternates: { canonical: "https://ringfour.eu/docs/" },
+    };
+  }
+  const page = source.getPage(slug);
   if (!page) return {};
   return {
     title: page.data.title,

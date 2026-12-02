@@ -8,17 +8,41 @@ Requires Node.js 22+ and pnpm 10+.
 
 ```sh
 pnpm install
-pnpm dev:web
-pnpm dev:docs
+pnpm dev
 ```
 
-The marketing app runs at Vite's local URL. Docs run at `http://localhost:3000`. Run the combined site build with `pnpm build` or build the Docs app alone with `pnpm build:docs`.
+If your shell reports `pnpm: command not found` and Corepack is installed,
+run `corepack pnpm install` and `corepack pnpm dev` from this repository.
 
-The Docs app downloads its CLI docs from the Platform release pinned in
-`apps/docs/docs-releases.json` before local development or a production build.
-To update the CLI docs, update the release tag and SHA-256 from the release's
-`SHA256SUMS`, then run `pnpm build:docs`. The imported pages are served at
-`/docs/cli`.
+Open `http://localhost:5173` for the marketing site or
+`http://localhost:5173/docs` for Docs. Vite forwards Docs requests to Next.js
+on port 3000, so both apps can be edited locally. If port 5173 is occupied,
+use the URL Vite prints. For a production-style
+preview, run `pnpm build` then `pnpm preview` and open
+`http://localhost:4173/docs`.
+
+`pnpm dev:web` and `pnpm dev:docs` start each server separately.
+`pnpm build:docs` builds the Docs app alone.
+
+The Docs build uses the pins in `apps/docs/docs-releases.json` and verifies
+every archive's SHA-256. It downloads the CLI and Agent docs from GitHub.
+The SDK archive is bundled with the website. It combines the released SDK
+1.0.1 wheel with local documentation generator changes for the split callable
+reference. The Meta Docs archive is also bundled and comes from the exact
+Meta Docs v1.0.0 tag.
+
+Run `pnpm docs:update-pins --dry-run` to check GitHub for newer docs bundles.
+Run `pnpm docs:update-pins` to update independent pins such as CLI. The updater
+checks the release checksum and archive manifest before changing pins. It removes
+`bundled` when switching to an archive served by GitHub.
+
+For a tested SDK and Agent pair, use
+`pnpm docs:update-pins --sdk-agent-pair SDK_TAG AGENT_TAG` with the two release
+tags. To import the first Meta Docs release, run
+`pnpm docs:update-pins --add-meta META_TAG`. The guides appear under
+`/docs/meta/`, and later runs of `pnpm docs:update-pins` check for updates.
+
+Run `pnpm build` and review the manifest diff before pushing.
 
 ## Vercel
 

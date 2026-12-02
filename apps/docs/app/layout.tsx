@@ -9,15 +9,15 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
   metadataBase: new URL("https://ringfour.eu"),
   title: {
-    default: "Ringfour Documentation — Build Your First Robot App",
+    default: "Ringfour CLI Documentation",
     template: "%s | Ringfour Docs",
   },
   description:
-    "Build robot applications with the Ringfour SDK. Learn installation, profiles, capabilities, and the Python client.",
+    "Install the Ringfour CLI, connect to a workspace, and publish and run Apps.",
   alternates: { canonical: "https://ringfour.eu/docs" },
   openGraph: {
     title: "Ringfour Documentation",
-    description: "Build your first robot application.",
+    description: "Install and use the Ringfour CLI.",
     url: "https://ringfour.eu/docs",
     siteName: "Ringfour",
     type: "website",
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
-        <RootProvider search={{ options: { type: "static", api: "/docs/search-index.json" } }}>{children}</RootProvider>
+        <RootProvider theme={{ defaultTheme: "dark" }} search={{ options: { type: "static", api: "/docs/search-index.json" } }}>{children}</RootProvider>
       </body>
     </html>
   );

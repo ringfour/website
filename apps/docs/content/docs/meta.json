@@ -1,4 +1,4 @@
 {
   "title": "Documentation",
-  "pages": ["getting-started", "concepts", "guides", "robots", "cli", "reference"]
+  "pages": ["cli", "..."]
 }

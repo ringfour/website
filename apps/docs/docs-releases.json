@@ -1,8 +1,32 @@
 {
   "cli": {
     "repository": "ringfour/ringfour-platform",
-    "releaseTag": "main-46523665416-2",
+    "releaseTag": "main-46750499680-1",
     "asset": "ringfour-cli-docs.tar.gz",
-    "sha256": "b536170f1ce8709949048423d61ccec9d4e00c26af87bda33627d75130417221"
+    "sha256": "0c1e246d4e7246bef227cba0bc299e93f3716880072b54acaece6318d7b04909",
+    "sourceCommit": "7985a6945f0651574377a9d299ca21323932de50"
+  },
+  "sdk": {
+    "repository": "ringfour/ringfour-sdk",
+    "releaseTag": "v1.0.1",
+    "asset": "ringfour-sdk-docs.tar.gz",
+    "sha256": "c509dbe5b52de8423a0acbd5da192e34aa9cb260f07e51baf609c9c9ed1a0b34",
+    "sourceCommit": "c9c506c203202c9104cd41bbe87a1f34666ade2a",
+    "bundled": true
+  },
+  "agent": {
+    "repository": "ringfour/ringfour-agent",
+    "releaseTag": "v1.0.1",
+    "asset": "ringfour-agent-docs.tar.gz",
+    "sha256": "b6329da3509d74141273df3e83597c66dc3ea1ad96c24ada3840eb97a319e324",
+    "sourceCommit": "3ff5f255d7b0f8b32043df2c5feda0f41a37594e"
+  },
+  "meta": {
+    "repository": "ringfour/ringfour-meta-docs",
+    "releaseTag": "v1.0.0",
+    "asset": "ringfour-meta-docs.tar.gz",
+    "sha256": "80887057261785e8e2d63fab03224ce9fbf4fa9d8bbec68d6cd552a8740e1856",
+    "bundled": true,
+    "sourceCommit": "0313427220288480428232d62bcb55c532b21547"
   }
 }

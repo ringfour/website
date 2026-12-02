@@ -29,7 +29,7 @@ export function ProductInstrumentHero() {
   return <section className="hero-study study-instrument" aria-label="The Product Instrument">
     <div className="instrument-title"><h1>Build apps<br />for robots<span className="study-signal">.</span></h1><p>Give them something to do.<br />Keep the freedom to change it.</p></div>
     <ol className="instrument-stages">
-      <li><span className="instrument-index">01</span><div><h2>Build</h2><p>Write robot applications in Python.</p></div><a href="/docs/getting-started/introduction">Get started</a></li>
+      <li><span className="instrument-index">01</span><div><h2>Build</h2><p>Write robot applications in Python.</p></div><a href="/sdk">Get started</a></li>
       <li><span className="instrument-index">02</span><div><h2>Adapt</h2><p>Change the application as your needs change.</p></div><Link to="/sdk">SDK</Link></li>
       <li><span className="instrument-index">03</span><div><h2>Operate</h2><p>Bring people and operational history into the workflow.</p></div><Link to="/studio">Studio</Link></li>
     </ol>

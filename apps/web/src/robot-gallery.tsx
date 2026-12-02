@@ -96,7 +96,7 @@ export function RobotGallery() {
     <section className="wrap robot-gallery-grid" aria-label="Robot gallery">
       {visibleRobots.map(robot => <RobotCard key={robot.slug} robot={robot} />)}
     </section>
-    <div className="wrap robot-gallery-build-wrap"><section className="robot-gallery-build"><h2>Your robot next?</h2><div><p>Expose its capabilities through a robot profile. Build applications against the interfaces it actually provides.</p><Link className="text-link" to="/sdk">Explore the SDK</Link><a className="text-link" href="/docs/guides/creating-a-robot-profile">Create a robot profile</a></div></section></div>
+    <div className="wrap robot-gallery-build-wrap"><section className="robot-gallery-build"><h2>Your robot next?</h2><div><p>Expose its capabilities through a robot profile. Build applications against the interfaces it actually provides.</p><Link className="text-link" to="/sdk#profiles">Explore robot profiles</Link></div></section></div>
   </main>;
 }
 function RobotDetailHeader({ robot }: { robot: CatalogRobot }) {

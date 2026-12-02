@@ -245,7 +245,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="home-app-packaging dark" aria-labelledby="home-app-packaging-title">
+        <section id="app-packaging" className="home-app-packaging dark" aria-labelledby="home-app-packaging-title">
           <div className="wrap">
             <h2 id="home-app-packaging-title">Built on the tech you trust.</h2>
             <div className="home-app-packaging-columns">
@@ -300,9 +300,8 @@ function SdkCode({ source, language = "python" }: { source: string; language?: "
   })}</code>;
 }
 
-const sdkDocs = "/docs";
 const sdkRepository = "https://github.com/ringfour/ringfour-sdk";
-const firstApp = `${sdkDocs}/getting-started/first-application#read-a-camera-frame`;
+const sdkQuickstart = `${sdkRepository}/blob/main/docs/api-reference.md#connect-and-discover`;
 
 function SdkCodePanel({ title, source, language }: {
   title: string;
@@ -390,7 +389,6 @@ function SdkProfileComparison() {
           <h2 id="sdk-profiles-heading">Different robots.<br /> A familiar interface.</h2>
           <div>
             <p>A robot profile maps ROS 2 interfaces to the capabilities your application uses. Topic names and hardware configuration live in YAML. Your Python code can be reused wherever a profile provides the capabilities and behavior it needs.</p>
-            <a className="text-link" href={`${sdkDocs}/concepts/robot-profiles`}>Explore robot profiles →</a>
           </div>
         </div>
         {profileExamples.map((example) => (
@@ -536,7 +534,7 @@ function SDK() {
               <span className="eyebrow"><i className="accent-dot sdk-dot" /> Ringfour SDK · Open source</span>
               <h1><SdkCode source="from ringfour import Robot" /></h1>
               <div className="actions">
-                <a className="button button-orange" href={firstApp}>Get started</a>
+                <a className="button button-orange" href={sdkQuickstart}>Get started</a>
                 <a className="button button-outline" href={sdkRepository}>Explore on GitHub</a>
               </div>
             </div>
@@ -553,7 +551,7 @@ function SDK() {
                 <h3>Connect to your ROS 2 stack.</h3>
                 <p>Your drivers and controllers keep doing their jobs. The Ringfour Agent connects their ROS 2 interfaces to your Python application through the robot profile.</p>
                 <p>Run Python on your workstation or on the robot. The SDK and Agent work locally without a Studio account.</p>
-                <a className="text-link" href={`${sdkDocs}/concepts/ros-2-interoperability`}>How Ringfour works with ROS 2 →</a>
+                <a className="text-link" href="/#app-packaging">How Ringfour works with ROS 2 →</a>
               </div>
               <figure className="sdk-architecture sdk-visual">
                 <figcaption className="sr-only">How the Python app reaches the robot stack</figcaption>
@@ -688,7 +686,7 @@ with robot.guard(battery.below(10., max_age=1.)):
               <div className="sdk-copy">
                 <h3>Operate Apps in Studio.</h3>
                 <p>Configure an installed App, start or stop a run, and inspect its logs, files and Logbook. Apps can request human decisions through the Platform runtime.</p>
-                <a className="text-link" href={`${sdkDocs}/guides/building-a-ui`}>Explore the operator workflow →</a>
+                <a className="text-link" href="/studio">Explore the operator workflow →</a>
               </div>
             </div>
           </div>
@@ -700,7 +698,7 @@ with robot.guard(battery.below(10., max_age=1.)):
               <h2 id="safety-heading">When <span className="sdk-motion-word">motion</span> stops.</h2>
               <div>
                 <p>A cancellation receipt tells you the Agent received the request. To verify that a robot has come to rest, the Agent needs fresh measurements that stay within the configured limits.</p>
-                <a className="text-link" href={`${sdkDocs}/concepts/agent-lifecycle#guard-a-navigation-operation`}>See a safety guard in Python →</a>
+                <a className="text-link" href={`${sdkRepository}/blob/main/docs/api-reference.md`}>Explore the SDK reference →</a>
               </div>
             </div>
             <div className="sdk-questions">
@@ -719,7 +717,7 @@ with robot.guard(battery.below(10., max_age=1.)):
             <p id="sdk-close-title" className="sdk-close-title">What will you build?</p>
             <p>Connect to a robot, read your first camera frame, and start writing your application.</p>
             <div className="actions">
-              <a className="button button-orange" href={firstApp}>Build your first app</a>
+              <a className="button button-orange" href={sdkQuickstart}>Build your first app</a>
               <a className="button button-line" href={sdkRepository}>Explore on GitHub</a>
             </div>
             <p className="sdk-caption">Ready to deploy and operate your applications? <Link className="text-link" to="/studio">Explore Ringfour Studio →</Link></p>

@@ -1,5 +1,6 @@
 node_modules
 .next
+/apps/docs/.next-dev-*/
 .vite
 dist
 .turbo
@@ -15,6 +16,9 @@ dist
 
 # Imported by the Docs release sync.
 /apps/docs/content/docs/cli/
+/apps/docs/content/docs/sdk/
+/apps/docs/content/docs/agent/
+/apps/docs/content/docs/meta/
 /apps/docs/public/docs-assets/
 
 /apps/docs/out/

@@ -1,3 +1,12 @@
 import { defineDocs, defineConfig } from "fumadocs-mdx/config";
-export const docs = defineDocs({ dir: "content/docs" });
+import releases from "./docs-releases.json";
+
+const components = Object.keys(releases);
+
+export const docs = defineDocs({
+  dir: "content/docs",
+  docs: { files: components.map(component => `${component}/**/*.{md,mdx}`) },
+  meta: { files: ["meta.json", ...components.map(component => `${component}/**/meta.json`)] },
+});
+
 export default defineConfig();
