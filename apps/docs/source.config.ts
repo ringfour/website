@@ -9,4 +9,11 @@ export const docs = defineDocs({
   meta: { files: ["meta.json", ...components.map(component => `${component}/**/meta.json`)] },
 });
 
-export default defineConfig();
+export default defineConfig({
+  mdxOptions: {
+    rehypeCodeOptions: {
+      themes: { light: "github-light", dark: "github-dark" },
+      addLanguageClass: true,
+    },
+  },
+});

@@ -11,18 +11,5 @@ export function baseOptions(): BaseLayoutProps {
       ),
       url: "/docs",
     },
-    links: [
-      {
-        type: "custom",
-        children: (
-          <nav className="rf-doc-site-links" aria-label="Ringfour website">
-            <a href="/sdk">SDK</a>
-            <a href="/studio">Studio</a>
-            <a href="/robots">Robots</a>
-            <a href="https://github.com/ringfour">GitHub</a>
-          </nav>
-        ),
-      },
-    ],
   };
 }

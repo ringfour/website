@@ -25,7 +25,8 @@ preview, run `pnpm build` then `pnpm preview` and open
 `pnpm build:docs` builds the Docs app alone.
 
 The Docs build uses the pins in `apps/docs/docs-releases.json` and verifies
-every archive's SHA-256. It downloads the CLI and Agent docs from GitHub.
+every archive's SHA-256. It downloads the Agent docs from GitHub. The bundled CLI archive uses the
+Platform release wheel and the updated install-and-run guide.
 The SDK archive is bundled with the website. It combines the released SDK
 1.0.1 wheel with local documentation generator changes for the split callable
 reference. The Meta Docs archive is also bundled and comes from the exact

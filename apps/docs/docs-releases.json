@@ -3,14 +3,15 @@
     "repository": "ringfour/ringfour-platform",
     "releaseTag": "main-46750499680-1",
     "asset": "ringfour-cli-docs.tar.gz",
-    "sha256": "0c1e246d4e7246bef227cba0bc299e93f3716880072b54acaece6318d7b04909",
-    "sourceCommit": "7985a6945f0651574377a9d299ca21323932de50"
+    "sha256": "333404fec9c99f5ea03bead7b534bd82001402bad2a2a77364e7e0b363afd32e",
+    "sourceCommit": "7985a6945f0651574377a9d299ca21323932de50",
+    "bundled": true
   },
   "sdk": {
     "repository": "ringfour/ringfour-sdk",
     "releaseTag": "v1.0.1",
     "asset": "ringfour-sdk-docs.tar.gz",
-    "sha256": "c509dbe5b52de8423a0acbd5da192e34aa9cb260f07e51baf609c9c9ed1a0b34",
+    "sha256": "d310aa30c4a3cf33d244407255ef413e1cc6d4fa007c7300e5ee02fcd4819f47",
     "sourceCommit": "c9c506c203202c9104cd41bbe87a1f34666ade2a",
     "bundled": true
   },
